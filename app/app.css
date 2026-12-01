@@ -1,8 +1,33 @@
 @import "tailwindcss";
 
+/* Tailwind scans the whole project for class names. Skip folders with no markup (3D models, KiCad exports,
+   source video); scanning those multi-megabyte binary files hangs the dev server. */
+@source not "../public";
+@source not "../design-references";
+@source not "../media";
+
+/* Cooper BT, from the Chem Lab game's fonts. Used for all the text on the Chem Lab card. */
+@font-face {
+  font-family: "Cooper BT";
+  src: url("/fonts/cooper-lt-bt-regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Cooper BT";
+  src: url("/fonts/cooper-bt-medium-italic.ttf") format("truetype");
+  font-weight: 500;
+  font-style: italic;
+  font-display: swap;
+}
+
 @theme {
+  --font-cooper: "Cooper BT", Georgia, "Times New Roman", serif;
   --font-sans: "Intel One Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
   --font-mono: "Intel One Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  /* Titles and text on the games panels. */
+  --font-serif: "Newsreader", Georgia, "Times New Roman", serif;
 
   /* Typewriter cursor blink, used as `animate-blink`. */
   --animate-blink: blink 1s step-end infinite;

@@ -1,22 +1,40 @@
-import { Link } from "react-router";
+import { Link, useLocation } from "react-router";
+import { FileTree } from "./FileTree";
+import { SiteFrame } from "./SiteFrame";
 
 /**
- * Layout shared by the pages linked from the home page menu: "emily ahmad" (linking home) with the page's
- * name under it as a file-tree path, then the page's content.
+ * Layout shared by the pages linked from the home page menu. It uses the same SiteFrame as the home page,
+ * so "emily ahmad" (linking home) is in the same spot, with the same file-tree menu under it as on the home
+ * page (this page underlined). The page's content (`children`) is drawn inside the menu, just below this
+ * page's own line. `sections` puts content below other lines in the menu instead, keyed by page path; the
+ * projects page uses it to show each kind of project under its name.
  */
-export function PageShell({ label, children }: { label: string; children: React.ReactNode }) {
+export function PageShell({
+  label,
+  sections = {},
+  extendRight = [],
+  children,
+}: {
+  label: string;
+  sections?: Record<string, React.ReactNode>;
+  /** Paths whose content runs on to the window's right edge, past the page margin (see FileTree). */
+  extendRight?: readonly string[];
+  children?: React.ReactNode;
+}) {
+  const { pathname } = useLocation();
   return (
-    <main className="min-h-screen bg-white px-6 py-6 sm:px-12">
-      <div className="mx-auto max-w-4xl">
-        <Link to="/" className="text-xl tracking-tight hover:underline sm:text-2xl">
+    <SiteFrame
+      heading={
+        <Link to="/" className="hover:underline focus-visible:underline">
           emily ahmad
         </Link>
-        <h1 className="mt-1 text-lg whitespace-pre sm:text-xl">
-          <span aria-hidden="true">└── </span>
-          {label}
-        </h1>
-        <div className="mt-6">{children}</div>
-      </div>
-    </main>
+      }
+    >
+      {/* The page's name, for screen readers; sighted visitors see it underlined in the menu. */}
+      <h1 className="sr-only">{label}</h1>
+      <nav aria-label="Site">
+        <FileTree content={{ [pathname]: children, ...sections }} extendRight={extendRight} />
+      </nav>
+    </SiteFrame>
   );
 }

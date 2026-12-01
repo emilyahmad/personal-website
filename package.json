@@ -9,6 +9,7 @@
     "typecheck": "react-router typegen && tsc"
   },
   "dependencies": {
+    "@google/model-viewer": "^4.4.0",
     "@netlify/vite-plugin-react-router": "^4.0.0",
     "@react-router/node": "^8.4.0",
     "@react-router/serve": "^8.4.0",

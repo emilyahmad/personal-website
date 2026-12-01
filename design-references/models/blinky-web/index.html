@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Toro Blinky Board</title>
+  <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
+  <style>
+    body { margin: 0; font-family: system-ui, sans-serif; background: #f4f4f4; }
+    model-viewer { width: 100%; height: 80vh; background: linear-gradient(#fafafa, #e6e6e6); }
+    h1 { text-align: center; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <h1>Toro Blinky Board</h1>
+  <model-viewer
+    src="toro-blinky.glb"
+    alt="3D model of the Toro Blinky PCB"
+    camera-controls
+    auto-rotate
+    shadow-intensity="1"
+    exposure="1"
+    camera-orbit="0deg 55deg auto"
+    environment-image="neutral">
+  </model-viewer>
+</body>
+</html>

@@ -7,8 +7,6 @@ export function meta({}: Route.MetaArgs) {
 
 export default function Page() {
   return (
-    <PageShell label="reach-me">
-      <p>coming soon</p>
-    </PageShell>
+    <PageShell label="reach-me" />
   );
 }
