@@ -4,11 +4,11 @@ import { pages, type Page } from "../data/pages";
 /**
  * The site menu, drawn like a file tree in a GitHub README, with "emily ahmad" above it as its root:
  *
- *   ├── projects
- *   │   ├── hardware
+ *   ├── projects/
+ *   │   ├── hardware/
  *   │   │     (content for hardware, e.g. project cards)
- *   │   └── websites
- *   └── reach-me
+ *   │   └── websites/
+ *   └── README.md
  *
  * Used on every page (the home page, and every other page through PageShell), so it's the same everywhere.
  * Links underline on hover, and the page you're on stays underlined. A page's children only show while
@@ -64,6 +64,7 @@ function Branch({
             className={({ isActive }) => (isActive ? "underline" : "hover:underline focus-visible:underline")}
           >
             {page.label}
+            {!page.file && "/"}
           </NavLink>
         </div>
         {content[page.path] != null && (
@@ -100,7 +101,7 @@ function Branch({
 function Gap({ guide, extendRight, children }: { guide: string; extendRight: boolean; children: React.ReactNode }) {
   return (
     <div
-      className={`relative py-8 whitespace-normal ${extendRight ? "mr-[calc(50%-50vw)]" : ""}`}
+      className={`relative whitespace-normal ${extendRight ? "mr-[calc(50%-50vw)] py-2" : "py-8"}`}
       style={{ paddingLeft: `${guide.length}ch` }}
     >
       {[...guide].map((char, col) =>

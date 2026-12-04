@@ -1,4 +1,4 @@
-export type Page = { path: string; label: string; children?: readonly Page[] };
+export type Page = { path: string; label: string; file?: boolean; children?: readonly Page[] };
 
 /**
  * The site's pages, in the order they're listed in the file-tree menu. A page's `children` are drawn nested
@@ -16,5 +16,5 @@ export const pages: readonly Page[] = [
   },
   { path: "/work-experience", label: "work-experience" },
   { path: "/adventures", label: "adventures" },
-  { path: "/reach-me", label: "reach-me" },
+  { path: "/reach-me", label: "README.md", file: true },
 ];

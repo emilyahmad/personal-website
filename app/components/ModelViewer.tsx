@@ -14,7 +14,18 @@ import { useEffect } from "react";
  *   disable-zoom   - so scrolling the page over the model scrolls the page instead of zooming
  *   touch-action   - on phones, vertical swipes scroll the page; sideways drags turn the model
  */
-export function ModelViewer({ src, alt, className }: { src: string; alt: string; className?: string }) {
+export function ModelViewer({
+  src,
+  alt,
+  className,
+  distance = 100,
+}: {
+  src: string;
+  alt: string;
+  className?: string;
+  /** Camera distance as a % (see camera-orbit above); raise it to zoom out if a model is cut off. */
+  distance?: number;
+}) {
   useEffect(() => {
     import("@google/model-viewer");
   }, []);
@@ -32,7 +43,7 @@ export function ModelViewer({ src, alt, className }: { src: string; alt: string;
       disable-zoom
       touch-action="pan-y"
       interaction-prompt="none"
-      camera-orbit="0deg 85deg 100%"
+      camera-orbit={`0deg 85deg ${distance}%`}
       environment-image="neutral"
       exposure="1"
       shadow-intensity="0"

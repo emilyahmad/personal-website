@@ -17,7 +17,7 @@ export function SiteFrame({
   children: React.ReactNode;
 }) {
   return (
-    <main className="flex min-h-screen flex-col items-center justify-center bg-white px-6 py-6 sm:px-12">
+    <main className="relative flex min-h-screen flex-col items-center justify-center bg-white px-6 py-6 sm:px-12">
       {/*
         The heading, main box and footer share this column, so their left edges line up.
         Size: the column fills the page width, but max-w-[...] caps it so everything fits on screen.
@@ -29,6 +29,10 @@ export function SiteFrame({
         <div className="relative aspect-[1920/1080]">{children}</div>
         <div className="mt-3 text-sm sm:text-base">{footer ?? " "}</div>
       </div>
+      {/* Pinned to the bottom of the page, outside the column, so it never moves the heading. */}
+      <p className="absolute inset-x-0 bottom-3 text-center text-xs text-neutral-400">
+        made with <span aria-label="love">&hearts;</span> by emily ahmad
+      </p>
     </main>
   );
 }

@@ -22,7 +22,18 @@
   font-display: swap;
 }
 
+/* Saprona, for the ISRDX card. Put the font file at public/fonts/saprona-regular.woff2; until it's there the
+   card falls back to the serif font. */
+@font-face {
+  font-family: "Saprona";
+  src: url("/fonts/saprona-regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
 @theme {
+  --font-saprona: "Saprona", "Newsreader", Georgia, "Times New Roman", serif;
   --font-cooper: "Cooper BT", Georgia, "Times New Roman", serif;
   --font-sans: "Intel One Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
   --font-mono: "Intel One Mono", ui-monospace, SFMono-Regular, Menlo, monospace;

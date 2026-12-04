@@ -10,7 +10,7 @@ export function ProjectCard({ project }: { project: Project }) {
     <figure className="flex flex-col items-center text-center">
       {/* Model; drag to turn it. aspect-[...] sets its box (width/height), which the model fits itself into. */}
       {project.model && (
-        <ModelViewer src={project.model} alt={project.alt} className="block aspect-square w-full" />
+        <ModelViewer src={project.model} alt={project.alt} distance={project.modelDistance} className="block aspect-square w-full" />
       )}
       <figcaption className="mt-2 text-sm sm:text-base">
         <p className="mx-auto max-w-[24ch]">{project.caption}</p>

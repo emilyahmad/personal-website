@@ -1,4 +1,5 @@
 import { Link, useLocation } from "react-router";
+import { pages } from "../data/pages";
 import { FileTree } from "./FileTree";
 import { SiteFrame } from "./SiteFrame";
 
@@ -22,12 +23,19 @@ export function PageShell({
   children?: React.ReactNode;
 }) {
   const { pathname } = useLocation();
+  // A folder is open when we're inside a page that has children (e.g. /projects/games). Then "emily ahmad"
+  // isn't a link: home would show the not-yet-revealed menu, an empty page.
+  const folderOpen = pages.some((page) => page.children && (pathname === page.path || pathname.startsWith(page.path + "/")));
   return (
     <SiteFrame
       heading={
-        <Link to="/" className="hover:underline focus-visible:underline">
-          emily ahmad
-        </Link>
+        folderOpen ? (
+          "emily ahmad"
+        ) : (
+          <Link to="/" className="hover:underline focus-visible:underline">
+            emily ahmad
+          </Link>
+        )
       }
     >
       {/* The page's name, for screen readers; sighted visitors see it underlined in the menu. */}
