@@ -15,7 +15,7 @@ export function ProjectCard({ project }: { project: Project }) {
         <p className="mx-auto max-w-[24ch]">{project.caption}</p>
         <p className="mt-2 flex justify-center gap-6 text-xs sm:text-sm">
           {project.links.map((link) => (
-            <a key={link.href} href={link.href} target="_blank" rel="noreferrer" className="text-[#4ea1ff] underline underline-offset-2 hover:text-[#8cc2ff]">
+            <a key={link.href} href={link.href} target="_blank" rel="noreferrer" className="text-link underline underline-offset-2 hover:text-link-hover">
               {link.label}
             </a>
           ))}

@@ -49,7 +49,7 @@ export function ContextMenu({
       style={{ left: Math.min(x, window.innerWidth - 200), top: Math.min(y, window.innerHeight - 44) }}
       onContextMenu={(e) => e.preventDefault()}
       onClick={(e) => e.stopPropagation()}
-      className={`fixed z-[1000] w-48 rounded-md border border-white/15 bg-[#2c2c2e]/90 p-1 text-[13px] text-neutral-100 shadow-xl backdrop-blur-xl ${MAC_FONT}`}
+      className={`fixed z-[1000] w-48 rounded-xl border border-white/20 bg-[#2c2c2e]/55 p-1 text-[13px] text-neutral-100 shadow-xl backdrop-blur-2xl backdrop-saturate-150 ${MAC_FONT}`}
     >
       <button
         type="button"
@@ -58,7 +58,7 @@ export function ContextMenu({
           onClose();
           onChoose();
         }}
-        className="block w-full cursor-default rounded px-2 py-0.5 text-left hover:bg-[#0a64d8]"
+        className="block w-full cursor-default rounded-lg px-2 py-0.5 text-left hover:bg-accent"
       >
         {label}
       </button>

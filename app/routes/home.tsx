@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import type { Route } from "./+types/home";
 import { DesktopIcon } from "../components/DesktopIcon";
 import { FileWindow } from "../components/FileWindow";
@@ -34,11 +34,30 @@ export default function Home() {
     show(`folder:${folder.name}`, { folder });
   }
 
+  // With no window open, an arrow key selects the desktop folder, and Enter or Cmd+O then opens it.
+  const bare = windows.length === 0;
+  useEffect(() => {
+    if (!bare) return;
+    const onKey = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "o" && selected) {
+        e.preventDefault(); // Otherwise the browser asks for a file to open.
+        playFolder();
+        show("finder");
+        return;
+      }
+      if (!e.key.startsWith("Arrow") || e.metaKey || e.ctrlKey || e.altKey) return;
+      setSelected(true);
+      document.querySelector<HTMLButtonElement>("main > button")?.focus();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [bare, selected]);
+
   return (
-    // The desktop: plain dark gray.
+    // The desktop: plain dark brown.
     <main
       onClick={() => setSelected(false)}
-      className="relative flex min-h-svh overflow-hidden items-center justify-center bg-[#2b2b2b]"
+      className="relative flex min-h-svh overflow-hidden items-center justify-center bg-[#4D3C35]"
     >
       <DesktopIcon
         label="click-me"

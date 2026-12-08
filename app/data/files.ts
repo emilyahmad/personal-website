@@ -8,7 +8,8 @@ export type Item =
   | { name: string; children: Item[] }
   | { name: string; project: Project }
   | { name: string; game: Game }
-  | { name: string; text: string }
+  /** corner is a cut-out picture sitting in the window's bottom right. */
+  | { name: string; text: string; corner?: { src: string; alt: string } }
   | { name: string; slideshow: SlideshowContent }
   | { name: string; story: StoryContent };
 
@@ -28,19 +29,34 @@ hacking alongside some of the coolest people on earth, sleeping under tables and
 
 for more information, reach out at eahmad [@] stanford.edu
 
-[github](https://github.com/emilyahmad)  [linkedin](https://www.linkedin.com/in/emily-ahmad)  [youtube](https://www.youtube.com/@emoolies)  [twitter](https://x.com/ti84plusbaby)`;
+[github](https://github.com/emilyahmad)  [linkedin](https://www.linkedin.com/in/emily-ahmad)  [youtube](https://www.youtube.com/@emoolies)  [X](https://x.com/ti84plusbaby)`;
 
 const CODE_CLUB: SlideshowContent = {
   title: "CHS Code Club",
+  date: "2025-2026",
   description:
     "2 friends and I ran my high school's coding club, prepared students for the AP CSA exam and held a web dev workshop where they could earn free boba",
   // Web-sized copies with location data removed; the originals are in media/code-club.
-  images: [1, 2, 3, 4, 5, 6, 7].map((n) => `/images/code-club/${n}.jpg`),
+  images: [4, 5, 6, 7, 1, 2, 3].map((n) => `/images/code-club/${n}.jpg`),
   alt: "CHS Code Club",
+};
+
+// Photos are from the linked post; the originals are in media/homeostasis.
+const HOMEOSTASIS: SlideshowContent = {
+  title: "homeostasis",
+  date: "5/14/26",
+  description: "a game where you maintain homeostasis of your spaceship via arduino and sensors",
+  images: [1, 2, 3].map((n) => `/images/homeostasis/${n}.jpg`),
+  alt: "Homeostasis",
+  links: [
+    { label: "demo", href: "https://x.com/ti84plusbaby/status/2059676083071685014?a=CHhaE-Y1nUBf8sRaFiI&s=20" },
+    { label: "post", href: "https://x.com/ti84plusbaby/status/2059676083071685014?a=CHhaE-Y1nUBf8sRaFiI&s=20" },
+  ],
 };
 
 const INTERALLIANCE: StoryContent = {
   title: "INTERalliance",
+  date: "2025-2026",
   description:
     "INTERalliance is the non-profit shaping Cincinnati's tech pipeline. As a member of their leadership council, I helped organize TechOlympics, the world's largest youth-led tech-conference, placing ~150 teenagers in tech companies like P&G, GE Aerospace, 5/3, and many more.",
   video: { id: "ZD2j0K_2HJM", embedUrl: "https://www.youtube.com/embed/ZD2j0K_2HJM?si=S-6VmwSx2w_Zw5rU" },
@@ -51,9 +67,29 @@ const INTERALLIANCE: StoryContent = {
   ],
 };
 
+// In the games folder, but laid out like INTERALLIANCE.md.
+// Pictures are from the repo's README, shrunk for the web; the originals are in media/freeze-feds.
+const FREEZE_FEDS: StoryContent = {
+  title: "The Freeze Feds",
+  date: "11/22/26",
+  description: "a freeze-themed, Find-Mii CV game made for Hack Club Snowglobe in SF",
+  image: { src: "/images/freeze-feds/demo.jpg", alt: "The Freeze Feds gameplay" },
+  images: [
+    { src: "/images/freeze-feds/i-spy.gif", alt: "Early idea: I-spy game on the streets of SF" },
+    { src: "/images/freeze-feds/be-elsa.gif", alt: "Early idea: Be Elsa simulator" },
+    { src: "/images/freeze-feds/be-elsa2.gif", alt: "Early idea: Be Elsa simulator, continued" },
+  ],
+  links: [
+    { label: "play", href: "https://the-freeze-feds.vercel.app" },
+    { label: "demo", href: "https://x.com/ti84plusbaby/status/2124911232767381937?a=uAwEA71VRA3iy3OSEzc&s=20" },
+    { label: "repo", href: "https://github.com/emilyahmad/the-freeze-feds" },
+  ],
+};
+
 // Software projects use the same layout as the games.
 const SWIFT_SECURE: Game = {
   title: "SwiftSecure",
+  date: "4/8/25",
   description:
     "won the [2024 Congressional App Challenge](https://www.congressionalappchallenge.us/24-oh10/), gamified digital security for kids",
   youtubeId: "a5pxbB9O51g",
@@ -63,6 +99,7 @@ const SWIFT_SECURE: Game = {
 
 const BREAST_CANCER: Game = {
   title: "Breast Cancer Detection",
+  date: "3/15/25",
   description: "an early-detection breast cancer model, won Ohio Science Day Science Fairs",
   youtubeId: "UbXIgqeYCh4",
   embedUrl: "https://www.youtube.com/embed/UbXIgqeYCh4?si=xb3PdLijfSPW8Vjb",
@@ -70,10 +107,42 @@ const BREAST_CANCER: Game = {
   sideImage: { src: "/images/science-fair.jpg", alt: "Standing beside the breast cancer detection science fair poster" },
 };
 
-export const root: FolderItem = {
+const T4OHIO: Game = {
+  title: "T4OHIO",
+  date: "4/18/26",
+  description: "website I made for my local boba tea shop",
+  // From the repo's README; the originals are in media/t4ohio.
+  screenshots: [
+    { src: "/images/t4ohio/review.png", alt: "T4 website on a phone: reviews" },
+    { src: "/images/t4ohio/philo.png", alt: "T4 website on a phone: philosophy page" },
+    { src: "/images/t4ohio/menu.png", alt: "T4 website on a phone: menu" },
+    { src: "/images/t4ohio/menu-item.png", alt: "T4 website on a phone: customizing a drink" },
+  ],
+  alt: "T4OHIO website screenshots",
+  links: [{ label: "repo", href: "https://github.com/emilyahmad/T4OHIO" }],
+};
+
+// The clip and photos are from the linked post; the originals are in media/perfect-planner.
+const PERFECT_PLANNER: StoryContent = {
+  title: "perfect planner",
+  date: "8/29/26",
+  description: '"perfect day" AI trip planner for Hack Club Sunbeam',
+  clip: { src: "/videos/perfect-planner.mp4", alt: "Perfect Planner demo" },
+  images: [
+    { src: "/images/perfect-planner/1.jpg", alt: "Perfect Planner at Hack Club Sunbeam, first photo" },
+    { src: "/images/perfect-planner/2.jpg", alt: "Perfect Planner at Hack Club Sunbeam, second photo" },
+  ],
+  links: [
+    { label: "demo", href: "https://sunbeamperfectday.vercel.app" },
+    { label: "repo", href: "https://github.com/emilyahmad/perfect-planner" },
+    { label: "post", href: "https://x.com/ti84plusbaby/status/2093892288682348714?a=lW2mYZojQxXBdhgawCU&s=20" },
+  ],
+};
+
+const desktop: FolderItem = {
   name: "click-me",
   children: [
-    { name: "README.md", text: README },
+    { name: "README.md", text: README, corner: { src: "/images/me.png", alt: "Emily wearing a tiara" } },
     // Hidden for now. To bring it back, uncomment this and the ISRDX description in games.ts.
     // { name: "work-experience", children: [] },
     {
@@ -83,22 +152,51 @@ export const root: FolderItem = {
         { name: "CODE_CLUB.md", slideshow: CODE_CLUB },
         {
           name: "hardware",
-          children: projects["/projects/hardware"].map((project, i) => ({
-            name: HARDWARE_NAMES[i] ?? project.caption,
-            project,
-          })),
+          children: [
+            ...projects["/projects/hardware"].map((project, i) => ({ name: HARDWARE_NAMES[i] ?? project.caption, project })),
+            { name: "homeostasis.ino", slideshow: HOMEOSTASIS },
+          ],
         },
-        { name: "games", children: games.map((game, i) => ({ name: GAME_NAMES[i] ?? game.title, game })) },
+        {
+          name: "games",
+          children: [
+            ...games.map((game, i) => ({ name: GAME_NAMES[i] ?? game.title, game })),
+            { name: "freeze-feds.jsx", story: FREEZE_FEDS },
+          ],
+        },
         {
           name: "software",
           children: [
             { name: "swift-secure.html", game: SWIFT_SECURE },
             { name: "breast-cancer-detection.py", game: BREAST_CANCER },
+            { name: "t4ohio.jsx", game: T4OHIO },
+            { name: "perfect-planner.jsx", story: PERFECT_PLANNER },
           ],
         },
       ],
     },
-    // Hidden for now.
-    // { name: "adventures", children: [] },
+    { name: "adventures", children: [] },
   ],
+};
+
+/** An item's date as a number, for sorting. Items without one count as oldest. */
+function time(item: Item) {
+  const date = "game" in item ? item.game.date : "project" in item ? item.project.date : "story" in item ? item.story.date : "slideshow" in item ? item.slideshow.date : undefined;
+  if (!date) return 0;
+  // A range of years, like 2025-2026, counts as the start of its last year.
+  if (!date.includes("/")) return new Date(Number(date.slice(-4)), 0).getTime();
+  const [month, day, year] = date.split("/").map(Number);
+  return new Date(2000 + year, month - 1, day).getTime();
+}
+
+/** Newest first, in this folder and those inside it. Items without a date stay in the order written above. */
+function byRecency(folder: FolderItem): FolderItem {
+  const children = folder.children.map((item) => ("children" in item ? byRecency(item) : item));
+  return { ...folder, children: children.sort((a, b) => time(b) - time(a)) };
+}
+
+// click-me itself keeps the order written above; only the folders inside it are sorted.
+export const root: FolderItem = {
+  ...desktop,
+  children: desktop.children.map((item) => ("children" in item ? byRecency(item) : item)),
 };

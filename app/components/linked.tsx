@@ -9,7 +9,7 @@ export function linked(text: string, onOpenFolder: (folder: FolderItem) => void)
     if (i % 3 === 2) return null;
     if (parts[i + 1].startsWith("https://")) {
       return (
-        <a key={i} href={parts[i + 1]} target="_blank" rel="noreferrer" className="text-[#4ea1ff] underline">
+        <a key={i} href={parts[i + 1]} target="_blank" rel="noreferrer" className="text-link underline">
           {part}
         </a>
       );
@@ -17,7 +17,7 @@ export function linked(text: string, onOpenFolder: (folder: FolderItem) => void)
     const folder = root.children.find((item): item is FolderItem => "children" in item && item.name === parts[i + 1]);
     if (!folder) return part;
     return (
-      <button key={i} type="button" onClick={() => onOpenFolder(folder)} className="cursor-pointer text-[#4ea1ff] underline">
+      <button key={i} type="button" onClick={() => onOpenFolder(folder)} className="cursor-pointer text-link underline">
         {part}
       </button>
     );

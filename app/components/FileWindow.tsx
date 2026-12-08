@@ -27,7 +27,19 @@ export function FileWindow({
         ) : "story" in file ? (
           <Story {...file.story} />
         ) : (
-          <pre className="p-5 font-mono text-sm whitespace-pre-wrap">{linked(file.text, onOpenFolder)}</pre>
+          // The picture sits in the corner behind the text, so it takes no room and shows without scrolling.
+          <div className="relative min-h-full">
+            {file.corner && (
+              <img
+                src={file.corner.src}
+                alt={file.corner.alt}
+                className="pointer-events-none absolute right-0 bottom-0 max-h-full w-56 object-contain object-right-bottom sm:w-72"
+              />
+            )}
+            <pre className="relative p-5 font-mono text-sm whitespace-pre-wrap [text-shadow:0_0_4px_#1e1e1e]">
+              {linked(file.text, onOpenFolder)}
+            </pre>
+          </div>
         )}
       </div>
     </Window>

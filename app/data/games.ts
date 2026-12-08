@@ -12,6 +12,8 @@ export type Game = {
   embedUrl?: string;
   /** A portrait (3:4) photo shown to the right of the video, at the same height. */
   sideImage?: { src: string; alt: string };
+  /** Phone screenshots shown side by side at the top, for projects without a video. */
+  screenshots?: { src: string; alt: string }[];
   /** Describes the image (or video) for screen readers. */
   alt: string;
   /** Links under the description, e.g. { label: "play", href: "https://..." }. */

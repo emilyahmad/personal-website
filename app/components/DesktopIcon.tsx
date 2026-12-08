@@ -1,21 +1,13 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { addUndo, forgetUndos } from "../undo";
 import { ContextMenu } from "./ContextMenu";
 
 /** The font Finder uses (Apple devices have it; others fall back to their own sans-serif). */
 export const MAC_FONT = "font-[-apple-system,BlinkMacSystemFont,sans-serif]";
 
+// The plaid folder, shrunk from media/folder-design.png. It sits in the same 128x104 box as the file icon.
 function Folder({ className }: { className: string }) {
-  return (
-    <svg aria-hidden="true" viewBox="0 0 128 104" className={className}>
-      {/* Back panel with the tab, then the front panel over it. */}
-      <path
-        d="M4 14c0-5 4-9 9-9h30c4 0 6 1 9 4l4 4c2 2 4 3 7 3h52c5 0 9 4 9 9v66c0 5-4 9-9 9H13c-5 0-9-4-9-9z"
-        fill="#4a9fd6"
-      />
-      <rect x="4" y="27" width="120" height="73" rx="9" fill="#6cc0ef" />
-      <path d="M13 28h102" stroke="#c4e8fc" strokeWidth="2" strokeLinecap="round" />
-    </svg>
-  );
+  return <img src="/images/folder.png" alt="" draggable={false} className={`aspect-[128/104] object-contain ${className}`} />;
 }
 
 function Document({ className }: { className: string }) {
@@ -60,6 +52,15 @@ export function DesktopIcon({
   const drag = useRef<{ x: number; y: number; box: DOMRect; from: typeof offset } | null>(null);
   const dragged = useRef(false);
   const [menu, setMenu] = useState<{ x: number; y: number } | null>(null);
+  const owner = useRef({}).current;
+  useEffect(() => () => forgetUndos(owner), [owner]);
+  const endDrag = () => {
+    if (drag.current && dragged.current) {
+      const { from } = drag.current;
+      addUndo(owner, () => setOffset(from));
+    }
+    drag.current = null;
+  };
   return (
     <>
     <button
@@ -93,8 +94,8 @@ export function DesktopIcon({
         dy = Math.max(-box.top, Math.min(dy, window.innerHeight - box.bottom));
         setOffset({ x: from.x + dx, y: from.y + dy });
       }}
-      onPointerUp={() => (drag.current = null)}
-      onPointerCancel={() => (drag.current = null)}
+      onPointerUp={endDrag}
+      onPointerCancel={endDrag}
       onClick={(e) => {
         e.stopPropagation(); // A click that reaches the background clears the selection.
         onSelect();
@@ -104,7 +105,7 @@ export function DesktopIcon({
         if (e.detail === 0 || window.matchMedia("(pointer: coarse)").matches) onOpen();
       }}
       onDoubleClick={onOpen}
-      className={`flex cursor-default flex-col items-center gap-0.5 select-none ${onDesktop ? "touch-none" : "w-full"} ${MAC_FONT}`}
+      className={`flex cursor-default flex-col aria-pressed:outline-none items-center gap-0.5 select-none ${onDesktop ? "touch-none" : "w-full"} ${MAC_FONT}`}
     >
       <span className={`rounded-md p-1 ${selected ? "bg-white/15" : ""}`}>
         <Icon className={onDesktop ? "w-24" : "w-16"} />
@@ -112,7 +113,7 @@ export function DesktopIcon({
       <span
         className={`max-w-full rounded px-1 text-center text-[12px] sm:text-[13px] leading-tight font-medium break-words ${
           selected
-            ? "bg-[#0a64d8] text-white"
+            ? "bg-accent text-white"
             : onDesktop
               ? "text-white [text-shadow:0_1px_3px_rgb(0_0_0/0.7)]"
               : "text-neutral-100"

@@ -7,6 +7,12 @@
 @source not "../media";
 
 @theme {
+  /* The macOS "Pink" accent color: selected names and menu items. */
+  --color-accent: #d63f85;
+  /* Lighter pinks for links, so they stay readable on the dark windows. */
+  --color-link: #ff6fb0;
+  --color-link-hover: #ffa3cd;
+
   --font-sans: "Intel One Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
   --font-mono: "Intel One Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
@@ -23,4 +29,14 @@
 html,
 body {
   @apply bg-white font-sans text-black;
+}
+
+/* Highlighted text and keyboard focus rings take the accent too, as on a Mac. */
+::selection {
+  background: var(--color-accent);
+  color: white;
+}
+
+:focus-visible {
+  outline-color: #f74f9e;
 }

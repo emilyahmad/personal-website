@@ -1,9 +1,17 @@
 import { useEffect, useState } from "react";
 
-export type SlideshowContent = { title: string; description: string; images: string[]; alt: string };
+export type SlideshowContent = {
+  title: string;
+  description: string;
+  images: string[];
+  alt: string;
+  /** Shown under the file name in its folder, as month/day/year. */
+  date?: string;
+  links?: { label: string; href: string }[];
+};
 
 /** Photos that fade from one to the next, with a title and description underneath. */
-export function Slideshow({ title, description, images, alt }: SlideshowContent) {
+export function Slideshow({ title, description, images, alt, links }: SlideshowContent) {
   const [current, setCurrent] = useState(0);
 
   useEffect(() => {
@@ -29,6 +37,21 @@ export function Slideshow({ title, description, images, alt }: SlideshowContent)
       </div>
       <h2 className="mt-4 text-base">{title}</h2>
       <p className="mt-2 text-sm">{description}</p>
+      {links && (
+        <p className="mt-3 flex justify-center gap-6 text-sm">
+          {links.map((link) => (
+            <a
+              key={link.label}
+              href={link.href}
+              target="_blank"
+              rel="noreferrer"
+              className="text-link underline underline-offset-2 hover:text-link-hover"
+            >
+              {link.label}
+            </a>
+          ))}
+        </p>
+      )}
     </article>
   );
 }

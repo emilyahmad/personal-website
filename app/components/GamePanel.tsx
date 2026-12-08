@@ -39,7 +39,13 @@ export function GamePanel({ game, onOpenFolder }: { game: Game; onOpenFolder: (f
       <div className="flex w-full flex-col items-center justify-center gap-2 sm:flex-row">
         {/* 64 and 27 are the widths that make a 16:9 video and a 3:4 photo the same height. */}
         <div className={game.sideImage ? "w-full min-w-0 sm:flex-[64]" : "w-full"}>
-          {game.youtubeId ? (
+          {game.screenshots ? (
+            <div className="grid grid-cols-4 gap-2">
+              {game.screenshots.map((shot) => (
+                <img key={shot.src} src={shot.src} alt={shot.alt} width={452} height={916} className="block h-auto w-full" />
+              ))}
+            </div>
+          ) : game.youtubeId ? (
             <YouTubeVideo id={game.youtubeId} title={game.alt} embedUrl={game.embedUrl} />
           ) : (
             <img src={game.image} alt={game.alt} width={724} height={427} className="block h-auto w-full" />
@@ -61,7 +67,7 @@ export function GamePanel({ game, onOpenFolder }: { game: Game; onOpenFolder: (f
               href={link.href}
               target="_blank"
               rel="noreferrer"
-              className="text-[#4ea1ff] underline underline-offset-2 hover:text-[#8cc2ff]"
+              className="text-link underline underline-offset-2 hover:text-link-hover"
             >
               {link.label}
             </a>
