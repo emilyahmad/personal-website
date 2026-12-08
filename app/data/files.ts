@@ -74,7 +74,8 @@ export const root: FolderItem = {
   name: "click-me",
   children: [
     { name: "README.md", text: README },
-    { name: "work-experience", children: [] },
+    // Hidden for now. To bring it back, uncomment this and the ISRDX description in games.ts.
+    // { name: "work-experience", children: [] },
     {
       name: "projects",
       children: [
@@ -97,6 +98,7 @@ export const root: FolderItem = {
         },
       ],
     },
-    { name: "adventures", children: [] },
+    // Hidden for now.
+    // { name: "adventures", children: [] },
   ],
 };

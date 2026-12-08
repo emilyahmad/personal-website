@@ -34,7 +34,7 @@ export const games: Game[] = [
   {
     title: "Intelligence Surveillance and Reconnaissance Digital Experience",
     date: "7/31/26",
-    description: "learn more in [/work-experience](work-experience)",
+    // description: "learn more in [/work-experience](work-experience)",
     youtubeId: "9NhFAvo43VA",
     alt: "ISRDX gameplay video",
   },
