@@ -9,9 +9,9 @@ export function ProjectCard({ project }: { project: Project }) {
     <figure className="flex h-full flex-col items-center text-center">
       {/* Model; drag to turn it. It gets all the height the caption leaves, and fits itself into that box. */}
       {project.model && (
-        <ModelViewer src={project.model} alt={project.alt} distance={project.modelDistance} className="block min-h-0 w-full flex-1" />
+        <ModelViewer src={project.model} alt={project.alt} distance={project.modelDistance} className="block min-h-0 w-full flex-1 max-sm:h-[42svh] max-sm:flex-none" />
       )}
-      <figcaption className="mt-2 text-sm sm:text-base">
+      <figcaption className="mt-2 text-sm max-sm:mt-0 sm:text-base">
         <p className="mx-auto max-w-[24ch]">{project.caption}</p>
         <p className="mt-2 flex justify-center gap-6 text-xs sm:text-sm">
           {project.links.map((link) => (

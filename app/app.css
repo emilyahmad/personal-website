@@ -7,6 +7,8 @@
 @source not "../media";
 
 @theme {
+  --color-desktop: #4d3c35;
+
   /* The macOS "Pink" accent color: selected names and menu items. */
   --color-accent: #d63f85;
   /* Lighter pinks for links, so they stay readable on the dark windows. */
@@ -28,7 +30,9 @@
 
 html,
 body {
-  @apply bg-white font-sans text-black;
+  @apply font-sans text-black;
+  /* The desktop's color, so Safari's areas above and below the page match it. */
+  background-color: var(--color-desktop);
 }
 
 /* Highlighted text and keyboard focus rings take the accent too, as on a Mac. */

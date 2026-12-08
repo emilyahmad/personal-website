@@ -39,6 +39,8 @@ const CODE_CLUB: SlideshowContent = {
   // Web-sized copies with location data removed; the originals are in media/code-club.
   images: [4, 5, 6, 7, 1, 2, 3].map((n) => `/images/code-club/${n}.jpg`),
   alt: "CHS Code Club",
+  // Photo 3 is portrait; on phones show a landscape crop so it's the same height as the rest.
+  phoneCrops: { "/images/code-club/3.jpg": "/images/code-club/3-wide.jpg" },
 };
 
 // Photos are from the linked post; the originals are in media/homeostasis.

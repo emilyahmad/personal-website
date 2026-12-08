@@ -57,7 +57,7 @@ export default function Home() {
     // The desktop: plain dark brown.
     <main
       onClick={() => setSelected(false)}
-      className="relative flex min-h-svh overflow-hidden items-center justify-center bg-[#4D3C35]"
+      className="relative flex min-h-svh overflow-hidden items-center justify-center bg-desktop"
     >
       <DesktopIcon
         label="click-me"

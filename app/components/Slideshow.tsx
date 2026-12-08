@@ -5,13 +5,15 @@ export type SlideshowContent = {
   description: string;
   images: string[];
   alt: string;
+  /** Cropped versions to use on phones instead, keyed by the image they replace. */
+  phoneCrops?: Record<string, string>;
   /** Shown under the file name in its folder, as month/day/year. */
   date?: string;
   links?: { label: string; href: string }[];
 };
 
 /** Photos that fade from one to the next, with a title and description underneath. */
-export function Slideshow({ title, description, images, alt, links }: SlideshowContent) {
+export function Slideshow({ title, description, images, alt, links, phoneCrops }: SlideshowContent) {
   const [current, setCurrent] = useState(0);
 
   useEffect(() => {
@@ -24,15 +26,17 @@ export function Slideshow({ title, description, images, alt, links }: SlideshowC
       {/* The photos are stacked in one box and only the current one is visible. */}
       <div className="relative min-h-40 w-full flex-1">
         {images.map((src, i) => (
-          <img
-            key={src}
-            src={src}
-            alt={`${alt}, photo ${i + 1} of ${images.length}`}
-            aria-hidden={i !== current}
-            className={`absolute inset-0 h-full w-full object-contain transition-opacity duration-300 ${
-              i === current ? "opacity-100" : "opacity-0"
-            }`}
-          />
+          <picture key={src}>
+            {phoneCrops?.[src] && <source media="(max-width: 639px)" srcSet={phoneCrops[src]} />}
+            <img
+              src={src}
+              alt={`${alt}, photo ${i + 1} of ${images.length}`}
+              aria-hidden={i !== current}
+              className={`absolute inset-0 h-full w-full object-contain transition-opacity duration-300 ${
+                i === current ? "opacity-100" : "opacity-0"
+              }`}
+            />
+          </picture>
         ))}
       </div>
       <h2 className="mt-4 text-base">{title}</h2>
