@@ -1,0 +1,14 @@
+const loaded: Record<string, HTMLAudioElement> = {};
+
+/** Plays a file from public/sounds. Call it from a click or key press; browsers block sound before one. */
+function play(file: string) {
+  const sound = (loaded[file] ??= new Audio(`/sounds/${file}`));
+  sound.currentTime = 0; // Start over if it's still playing.
+  sound.play().catch(() => {}); // A browser that refuses to play just stays quiet.
+}
+
+/** Opening a file. */
+export const playPaper = () => play("opening-md.mp3");
+
+/** Opening a folder. */
+export const playFolder = () => play("clicking-sfx.mp3");

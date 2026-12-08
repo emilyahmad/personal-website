@@ -18,7 +18,7 @@ export function ModelViewer({
   src,
   alt,
   className,
-  distance = 100,
+  distance = 120,
 }: {
   src: string;
   alt: string;

@@ -8,3 +8,12 @@
 
 # Netlify
 /.netlify/
+
+# Original photos: they can carry location data, and the repo is public. Web copies are in public/images/.
+/media/code-club/
+/media/interalliance/
+/media/science-fair.heic
+
+# Vercel
+/.vercel/
+/media/desktop.jpeg

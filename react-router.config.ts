@@ -1,7 +1,7 @@
 import type { Config } from "@react-router/dev/config";
 
 export default {
-  // Config options...
-  // Server-side render by default, to enable SPA mode set this to `false`
-  ssr: true,
+  // The site is one page with no server code, so it's built ahead of time into static files.
+  ssr: false,
+  prerender: ["/"],
 } satisfies Config;

@@ -1,140 +1,82 @@
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
 import type { Route } from "./+types/home";
-import { FileTree } from "../components/FileTree";
-import { SiteFrame } from "../components/SiteFrame";
+import { DesktopIcon } from "../components/DesktopIcon";
+import { FileWindow } from "../components/FileWindow";
+import { FinderWindow } from "../components/FinderWindow";
+import { root, type FileItem, type FolderItem } from "../data/files";
+import { playFolder, playPaper } from "../sounds";
 
 export function meta({}: Route.MetaArgs) {
   return [{ title: "Emily Ahmad" }];
 }
 
-const SUBTITLE = "a 3rd grade emily in an ad for her school";
-/** Milliseconds between typed letters. Lower is faster. */
-const TYPE_SPEED_MS = 95;
-/**
- * Seconds into the video when its own built-in fade to white begins (it is fully white by 16.0s).
- * The subtitle fades out starting here. If the video is re-encoded at a different speed, re-measure this.
- */
-const VIDEO_FADE_START_S = 15.7;
-
 export default function Home() {
-  // Set once the video starts playing, which starts the subtitle typing.
-  const [videoStarted, setVideoStarted] = useState(false);
-  // Set once the video has played through. It lives only in memory, so a reload plays the video again.
-  const [videoDone, setVideoDone] = useState(false);
-  // Set when the video reaches its own fade to white, which fades the subtitle out.
-  const [subtitleGone, setSubtitleGone] = useState(false);
-  // How many letters of the subtitle are showing.
-  const [typed, setTyped] = useState(0);
-  const videoRef = useRef<HTMLVideoElement>(null);
+  const [selected, setSelected] = useState(false);
+  // The open windows. "finder" is the main folder window; a folder opened from a link gets its own
+  // "folder:name" window; the rest are file names. z is the stacking order.
+  const [windows, setWindows] = useState<{ id: string; file?: FileItem; folder?: FolderItem; z: number }[]>([]);
+  const top = Math.max(0, ...windows.map((w) => w.z));
 
-  useEffect(() => {
-    if (!videoStarted) return;
-    // People who have asked their OS for reduced motion get the whole subtitle at once.
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      setTyped(SUBTITLE.length);
-      return;
-    }
-    const timer = setInterval(() => {
-      setTyped((n) => {
-        if (n + 1 >= SUBTITLE.length) clearInterval(timer);
-        return Math.min(n + 1, SUBTITLE.length);
-      });
-    }, TYPE_SPEED_MS);
-    return () => clearInterval(timer);
-  }, [videoStarted]);
-
-  // Watch the video's playback position every frame and fade the subtitle out the moment the video starts
-  // fading to white. (The video's timeupdate event only fires about 4 times a second, too coarse for this.)
-  useEffect(() => {
-    if (!videoStarted) return;
-    let frame = requestAnimationFrame(function check() {
-      const video = videoRef.current;
-      if (video && video.currentTime >= VIDEO_FADE_START_S) setSubtitleGone(true);
-      else frame = requestAnimationFrame(check);
+  /** Opens a window, or brings it to the front if it's already open. */
+  function show(id: string, { file, folder }: { file?: FileItem; folder?: FolderItem } = {}) {
+    // Files rustle like paper when opened (not when an open window is just clicked to bring it forward).
+    if (file) playPaper();
+    setWindows((all) => {
+      const z = Math.max(0, ...all.map((w) => w.z)) + 1;
+      return all.some((w) => w.id === id)
+        ? all.map((w) => (w.id === id ? { ...w, z } : w))
+        : [...all, { id, file, folder, z }];
     });
-    return () => cancelAnimationFrame(frame);
-  }, [videoStarted]);
-
-  // Clicking the video jumps straight to the menu.
-  function skipVideo() {
-    videoRef.current?.pause();
-    setVideoDone(true);
   }
 
-  // The video box fades out once the video ends (by then the video itself is already white).
-  const videoFade = `transition-opacity duration-300 ${videoDone ? "opacity-0" : "opacity-100"}`;
-  // The subtitle fades out alongside the video's own fade to white, which takes about 0.3s (duration-300).
-  const subtitleFade = `transition-opacity duration-300 ${subtitleGone || videoDone ? "opacity-0" : "opacity-100"}`;
+  function showFolderWindow(folder: FolderItem) {
+    playFolder();
+    show(`folder:${folder.name}`, { folder });
+  }
 
   return (
-    <SiteFrame
-      heading={<h1>emily ahmad</h1>}
-      footer={
-        /*
-          Subtitle, typed out once the video starts. It's centered on the page as a block, with the letters
-          typing left to right inside it, so the text doesn't slide sideways as it grows. The invisible full
-          copy underneath sets the block's size, so nothing shifts as letters appear.
-        */
-        <p className={`flex justify-center text-black ${subtitleFade}`} aria-label={SUBTITLE}>
-          <span className="grid text-left" aria-hidden="true">
-            <span className="invisible col-start-1 row-start-1">{SUBTITLE}</span>
-            <span className="col-start-1 row-start-1">
-              {SUBTITLE.slice(0, typed)}
-              {/*
-                The caret blinks while typing and disappears once the subtitle is complete. It's drawn as a
-                thin bar: w-[2px] is its thickness and h-[0.85em] its height relative to the text.
-              */}
-              {videoStarted && typed < SUBTITLE.length && (
-                <span className="animate-blink ml-px inline-block h-[0.85em] w-[2px] bg-current align-middle" />
-              )}
-            </span>
-          </span>
-        </p>
-      }
+    // The desktop: plain dark gray.
+    <main
+      onClick={() => setSelected(false)}
+      className="relative flex min-h-svh overflow-hidden items-center justify-center bg-[#2b2b2b]"
     >
-      {/*
-        Video, filling SiteFrame's 16:9 box; object-cover crops whatever doesn't fit. It plays once, then
-        fades out. The box keeps its space, so the heading doesn't move.
-        transform-gpu makes browsers clip the video to the rounded corners cleanly; without it, Safari and
-        Chrome can leak square video corners, especially during the fade.
-        Clicking the video skips it: the video and subtitle fade out and the menu fades in, just as when
-        the video ends on its own. It's a button so keyboard users can skip too.
-      */}
-      <button
-        type="button"
-        aria-label="Skip video"
-        disabled={videoDone}
-        onClick={skipVideo}
-        className={`block h-full w-full transform-gpu cursor-pointer overflow-hidden rounded-[10px] ${videoFade}`}
-      >
-        <video
-          ref={videoRef}
-          className="h-full w-full object-cover"
-          src="/videos/hero.mp4"
-          autoPlay
-          muted
-          playsInline
-          onPlaying={() => setVideoStarted(true)}
-          onEnded={() => setVideoDone(true)}
-          preload="auto"
-        />
-      </button>
-
-      {/*
-        Site menu, drawn like a file tree in a GitHub README, with "emily ahmad" above as its root.
-        It sits where the video was and fades in once the video has faded out: delay-300 waits for the
-        video's fade, duration-300 is its own fade length. Until then it's inert, so its links can't be
-        clicked or tabbed to. Every other page shows the same FileTree in the same spot (through PageShell).
-      */}
-      <nav
-        aria-label="Site"
-        inert={!videoDone}
-        className={`absolute inset-0 transition-opacity duration-300 ${
-          videoDone ? "opacity-100 delay-300" : "pointer-events-none opacity-0"
-        }`}
-      >
-        <FileTree />
-      </nav>
-    </SiteFrame>
+      <DesktopIcon
+        label="click-me"
+        onDesktop
+        selected={selected}
+        onSelect={() => setSelected(true)}
+        onOpen={() => {
+          playFolder();
+          show("finder");
+        }}
+        onOpenInNewWindow={() => showFolderWindow(root)}
+      />
+      {windows.map(({ id, file, folder, z }, i) => {
+        const props = {
+          z,
+          active: z === top,
+          onFocus: () => z !== top && show(id),
+          onClose: () => setWindows((all) => all.filter((w) => w.id !== id)),
+        };
+        return file ? (
+          <FileWindow
+            key={id}
+            file={file}
+            start={i * 24}
+            onOpenFolder={showFolderWindow}
+            {...props}
+          />
+        ) : (
+          <FinderWindow
+            key={id}
+            initial={folder}
+            start={folder ? i * 24 : 0}
+            onOpenFile={(opened) => show(opened.name, { file: opened })}
+            onOpenFolderWindow={showFolderWindow}
+            {...props}
+          />
+        );
+      })}
+    </main>
   );
 }
