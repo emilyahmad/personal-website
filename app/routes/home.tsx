@@ -4,7 +4,7 @@ import { DesktopIcon } from "../components/DesktopIcon";
 import { FileWindow } from "../components/FileWindow";
 import { FinderWindow } from "../components/FinderWindow";
 import { root, type FileItem, type FolderItem } from "../data/files";
-import { playFolder, playPaper } from "../sounds";
+import { playBye, playFolder, playHi, playPaper } from "../sounds";
 
 export function meta({}: Route.MetaArgs) {
   return [{ title: "Emily Ahmad" }];
@@ -20,7 +20,8 @@ export default function Home() {
   /** Opens a window, or brings it to the front if it's already open. */
   function show(id: string, { file, folder }: { file?: FileItem; folder?: FolderItem } = {}) {
     // Files rustle like paper when opened (not when an open window is just clicked to bring it forward).
-    if (file) playPaper();
+    // The README says hi instead.
+    if (file) (id === "README.md" ? playHi : playPaper)();
     setWindows((all) => {
       const z = Math.max(0, ...all.map((w) => w.z)) + 1;
       return all.some((w) => w.id === id)
@@ -75,7 +76,10 @@ export default function Home() {
           z,
           active: z === top,
           onFocus: () => z !== top && show(id),
-          onClose: () => setWindows((all) => all.filter((w) => w.id !== id)),
+          onClose: () => {
+            if (id === "README.md") playBye();
+            setWindows((all) => all.filter((w) => w.id !== id));
+          },
         };
         return file ? (
           <FileWindow

@@ -18,6 +18,38 @@
   --font-sans: "Intel One Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
   --font-mono: "Intel One Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
+  /* A little shake, then a rest, used as `animate-jiggle`. */
+  /* The shake is at the end of the 5s; the negative delay starts partway in, so the first comes after 1s. */
+  --animate-jiggle: jiggle 5s ease-in-out -3.6s infinite;
+  @keyframes jiggle {
+    0%,
+    92%,
+    100% {
+      rotate: 0deg;
+    }
+    93%,
+    97% {
+      rotate: -3deg;
+    }
+    95%,
+    99% {
+      rotate: 3deg;
+    }
+  }
+
+  /* Shows only while `animate-jiggle` is shaking; same length, so the two stay in step. */
+  --animate-with-jiggle: with-jiggle 5s linear -3.6s infinite;
+  @keyframes with-jiggle {
+    0%,
+    91% {
+      opacity: 0;
+    }
+    92%,
+    100% {
+      opacity: 1;
+    }
+  }
+
   /* A Finder window zooming open, used as `animate-window-open`. */
   --animate-window-open: window-open 0.18s ease-out;
   @keyframes window-open {

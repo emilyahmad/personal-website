@@ -74,7 +74,7 @@ const INTERALLIANCE: StoryContent = {
 const FREEZE_FEDS: StoryContent = {
   title: "The Freeze Feds",
   date: "11/22/26",
-  description: "a freeze-themed, Find-Mii CV game made for Hack Club Snowglobe in SF",
+  description: "a freeze-themed, Find-Mii CV game made for Hack Club Snowglobe in SF (an all-girls high school hackathon)",
   image: { src: "/images/freeze-feds/demo.jpg", alt: "The Freeze Feds gameplay" },
   images: [
     { src: "/images/freeze-feds/i-spy.gif", alt: "Early idea: I-spy game on the streets of SF" },
@@ -128,7 +128,7 @@ const T4OHIO: Game = {
 const PERFECT_PLANNER: StoryContent = {
   title: "perfect planner",
   date: "8/29/26",
-  description: '"perfect day" AI trip planner for Hack Club Sunbeam',
+  description: '"perfect day" AI trip planner for Hack Club Sunbeam NYC (an all-girls high school hackathon)',
   clip: { src: "/videos/perfect-planner.mp4", alt: "Perfect Planner demo" },
   images: [
     { src: "/images/perfect-planner/1.jpg", alt: "Perfect Planner at Hack Club Sunbeam, first photo" },

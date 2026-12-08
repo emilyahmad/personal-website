@@ -12,19 +12,25 @@ export type SlideshowContent = {
   links?: { label: string; href: string }[];
 };
 
-/** Photos that fade from one to the next, with a title and description underneath. */
+/** Photos that fade from one to the next (or on a click), with a title and description underneath. */
 export function Slideshow({ title, description, images, alt, links, phoneCrops }: SlideshowContent) {
   const [current, setCurrent] = useState(0);
 
   useEffect(() => {
-    const timer = setInterval(() => setCurrent((i) => (i + 1) % images.length), 1500);
-    return () => clearInterval(timer);
-  }, [images.length]);
+    // Restarts after every change, so a photo clicked to is shown for the full time.
+    const timer = setTimeout(() => setCurrent((current + 1) % images.length), 1500);
+    return () => clearTimeout(timer);
+  }, [current, images.length]);
 
   return (
     <article className="mx-auto flex h-full max-w-lg flex-col items-center p-5 text-center">
       {/* The photos are stacked in one box and only the current one is visible. */}
-      <div className="relative min-h-40 w-full flex-1">
+      <button
+        type="button"
+        aria-label="Next photo"
+        onClick={() => setCurrent((current + 1) % images.length)}
+        className="relative min-h-40 w-full flex-1 cursor-pointer select-none"
+      >
         {images.map((src, i) => (
           <picture key={src}>
             {phoneCrops?.[src] && <source media="(max-width: 639px)" srcSet={phoneCrops[src]} />}
@@ -38,7 +44,7 @@ export function Slideshow({ title, description, images, alt, links, phoneCrops }
             />
           </picture>
         ))}
-      </div>
+      </button>
       <h2 className="mt-4 text-base">{title}</h2>
       <p className="mt-2 text-sm">{description}</p>
       {links && (

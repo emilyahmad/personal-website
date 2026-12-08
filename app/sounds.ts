@@ -16,3 +16,7 @@ export const playPaper = () => play("opening-md.mp3");
 
 /** Opening a folder. */
 export const playFolder = () => play("clicking-sfx.mp3");
+
+/** Opening and closing the README. */
+export const playHi = () => play("hi.mp3");
+export const playBye = () => play("bye.mp3");

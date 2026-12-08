@@ -1,6 +1,8 @@
+import { useRef } from "react";
 import type { FileItem, FolderItem } from "../data/files";
 import { GamePanel } from "./GamePanel";
 import { linked } from "./linked";
+import { playBye, playHi } from "../sounds";
 import { ProjectCard } from "./ProjectCard";
 import { Slideshow } from "./Slideshow";
 import { Story } from "./Story";
@@ -13,6 +15,22 @@ export function FileWindow({
   onOpenFolder,
   ...windowProps
 }: WindowProps & { file: FileItem; start: number; onOpenFolder: (folder: FolderItem) => void }) {
+  // The first press on the README's picture says hi; any after that say bye and go to a surprise.
+  const pressed = useRef(false);
+  function pressPicture(e: React.MouseEvent<HTMLButtonElement>) {
+    // One shake, like the repeating one, with "click me" showing during it.
+    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      const timing = { duration: 400, easing: "ease-in-out" };
+      e.currentTarget.animate({ rotate: ["0deg", "-3deg", "3deg", "-3deg", "3deg", "0deg"] }, timing);
+      e.currentTarget.querySelector("svg")?.animate({ opacity: [1, 1] }, timing);
+    }
+    if (pressed.current) {
+      playBye();
+      window.open("https://www.youtube.com/watch?v=dQw4w9WgXcQ&list=RDdQw4w9WgXcQ&start_radio=1", "_blank", "noopener");
+    } else playHi();
+    pressed.current = true;
+  }
+
   return (
     <Window {...windowProps} title={file.name} start={start}>
       <div className="flex-1 overflow-auto font-sans">
@@ -28,13 +46,25 @@ export function FileWindow({
           <Story {...file.story} />
         ) : (
           // The picture sits in the corner behind the text, so it takes no room and shows without scrolling.
-          <div className="relative min-h-full">
+          <div className="relative min-h-full overflow-hidden">
             {file.corner && (
-              <img
-                src={file.corner.src}
-                alt={file.corner.alt}
-                className="pointer-events-none absolute right-0 bottom-0 max-h-full w-56 object-contain object-right-bottom sm:w-72"
-              />
+              <button
+                type="button"
+                onClick={pressPicture}
+                // Tucked past the corner, so the photo's cut-off edges stay out of sight while it tilts.
+                className="absolute -right-3 -bottom-3 w-56 origin-bottom cursor-pointer motion-safe:animate-jiggle sm:w-72"
+              >
+                <img src={file.corner.src} alt={file.corner.alt} className="block w-full" />
+                {/* "click me" bent along the left of the head; the numbers are pixels of the original 1341x1005 photo. */}
+                <svg viewBox="0 0 1341 1005" className="absolute inset-0 size-full overflow-visible motion-safe:animate-with-jiggle">
+                  <path id="around-head" d="M 255 640 C 215 390 285 190 480 50" fill="none" />
+                  <text className="fill-link font-mono" fontSize="70">
+                    <textPath href="#around-head" startOffset="50%" textAnchor="middle">
+                      click me
+                    </textPath>
+                  </text>
+                </svg>
+              </button>
             )}
             <pre className="relative p-5 font-mono text-sm whitespace-pre-wrap [text-shadow:0_0_4px_#1e1e1e]">
               {linked(file.text, onOpenFolder)}
