@@ -122,7 +122,7 @@ export function Window({
               short
                 ? "sm:h-[min(360px,calc(100svh-2rem))] lg:h-[min(500px,calc(100svh-2rem))]"
                 : tall
-                  ? "sm:h-[min(620px,calc(100svh-2rem))]"
+                  ? "sm:h-[min(540px,calc(100svh-2rem))]"
                   : fit
                   ? "sm:max-h-[calc(100svh-2rem)]"
                   : "sm:h-[min(500px,calc(100svh-2rem))]"

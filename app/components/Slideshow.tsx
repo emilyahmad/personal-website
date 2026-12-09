@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 
 export type SlideshowContent = {
   title: string;
-  description: string;
+  description?: string;
   images: string[];
   alt: string;
   /** Cropped versions to use on phones instead, keyed by the image they replace. */
@@ -46,7 +46,7 @@ export function Slideshow({ title, description, images, alt, links, phoneCrops }
         ))}
       </button>
       <h2 className="mt-4 text-base">{title}</h2>
-      <p className="mt-2 text-sm">{description}</p>
+      {description && <p className="mt-2 text-sm">{description}</p>}
       {links && (
         <p className="mt-3 flex justify-center gap-6 text-sm">
           {links.map((link) => (

@@ -26,12 +26,26 @@ const GAME_NAMES = ["chem-lab.gd", "isrdx.uasset", "frogyu.gd"];
 const README = `Hey, I'm Emily, a 17-year-old living in NYC
 
 I started coding 4 years ago & this hobby has [taken me all over the world](adventures)
-hacking alongside some of the coolest people on earth, sleeping under tables and on bean bags, and [working](work-experience) on really [cool projects](projects)
+hacking alongside some of the coolest people on earth, sleeping under tables and on bean bags, and [working](file:WORK.md) on really [cool projects](projects)
 
 for more information, reach out at eahmad [@] stanford.edu
 
 [github](https://github.com/emilyahmad)  [linkedin](https://www.linkedin.com/in/emily-ahmad)  [youtube](https://www.youtube.com/@emoolies)  [X](https://x.com/ti84plusbaby)`;
 
+// Same link syntax as the README, plus [words](file:name.ext) to open a file.
+const WORK = `Currently researching XAI @ AIMI
+
+Software Development Intern @ Air Force Research Laboratory, Jun - Aug 2026
+[built a game for the Air Force](file:isrdx.uasset)
+
+Software Development Intern @ Paradigm CyberVentures, Jun - Aug 2026
+helped develop an AP Cybersecurity curriculum now used in 60 schools across 26 states
+
+Cybersecurity Intern @ CareSource, Nov 2025 - Feb 2026
+Ohio's primary Medicaid provider, processed Medicaid requests and identity management
+
+Data Science Intern @ GE Aerospace, Jun - Aug 2025
+worked with the data science and supply chain team to build apps in Palantir Foundry and visualize data lineage`;
 const CODE_CLUB: SlideshowContent = {
   title: "CHS Code Club",
   date: "2025-2026",
@@ -61,11 +75,16 @@ const HOMEOSTASIS: StoryContent = {
 };
 
 // Photos and wording are from the old site's awards list; the originals are in media/ncwit.
+// Awards are listed here; each links to the file about it. NCWIT.md isn't in any folder, so it only opens from here.
+const AWARDS = `[NCWIT](file:NCWIT.md)
+[Congressional App Challenge](file:swift-secure.html)
+[Ohio State Science Day](file:breast_cancer_detection.py)
+[Hackathons](file:freeze-feds.jsx,homeostasis.ino,perfect-planner.jsx)`;
+
 const NCWIT: SlideshowContent = {
   title: "NCWIT Aspirations in Computing",
   date: "Jan 2026",
-  description: "Ohio State Winner",
-  images: [1, 2, 3, 4].map((n) => `/images/ncwit/${n}.jpg`),
+  images: [1, 2, 4].map((n) => `/images/ncwit/${n}.jpg`),
   alt: "NCWIT Aspirations in Computing",
   links: [
     {
@@ -94,15 +113,14 @@ const FREEZE_FEDS: StoryContent = {
   title: "The Freeze Feds",
   date: "11/22/26",
   description: "a freeze-themed, Find-Mii CV game made for Hack Club Snowglobe in SF (an all-girls high school hackathon)",
-  image: { src: "/images/freeze-feds/demo.jpg", alt: "The Freeze Feds gameplay" },
+  clip: { src: "/videos/freeze-feds-demo.mp4", alt: "The Freeze Feds gameplay" },
   images: [
-    { src: "/images/freeze-feds/i-spy.gif", alt: "Early idea: I-spy game on the streets of SF" },
-    { src: "/images/freeze-feds/be-elsa.gif", alt: "Early idea: Be Elsa simulator" },
-    { src: "/images/freeze-feds/be-elsa2.gif", alt: "Early idea: Be Elsa simulator, continued" },
+    { src: "/images/freeze-feds/1.jpg", alt: "Hackers working on laptops at the Snowglobe hackathon" },
+    { src: "/images/freeze-feds/2.jpg", alt: "Two laptops running The Freeze Feds" },
+    { src: "/images/freeze-feds/3.jpg", alt: "The hackathon room, with a speaker in a Santa hat at the front" },
   ],
   links: [
     { label: "play", href: "https://the-freeze-feds.vercel.app" },
-    { label: "demo", href: "https://x.com/ti84plusbaby/status/2124911232767381937?a=uAwEA71VRA3iy3OSEzc&s=20" },
     { label: "repo", href: "https://github.com/emilyahmad/the-freeze-feds" },
   ],
 };
@@ -118,6 +136,15 @@ const SWIFT_SECURE: Game = {
   alt: "SwiftSecure demo video",
 };
 
+// Photos are from the linked post; the originals are in media/weed-detector.
+const WEED_DETECTOR: SlideshowContent = {
+  title: "Weed Detector",
+  date: "6/12/26",
+  description: "Spent 2 weeks building a Weed Detector @ Ohio Supercomputer Center with the ICICLE Institute",
+  images: [1, 2, 3].map((n) => `/images/weed-detector/${n}.jpg`),
+  alt: "Weed Detector at the Ohio Supercomputer Center",
+  links: [{ label: "post", href: "https://www.linkedin.com/feed/update/urn:li:activity:7471943633156497408/" }],
+};
 const BREAST_CANCER: Game = {
   title: "Breast Cancer Detection",
   date: "3/15/25",
@@ -160,7 +187,7 @@ const PERFECT_PLANNER: StoryContent = {
   ],
 };
 
-// The games from games.ts; ISRDX is shown in work-experience, the others in projects/games.
+// The games from games.ts, shown in projects/games.
 const gameFiles = games.map((game, i) => ({ name: GAME_NAMES[i] ?? game.title, game }));
 
 const desktop: FolderItem = {
@@ -169,7 +196,7 @@ const desktop: FolderItem = {
     { name: "README.md", text: README, corner: { src: "/images/me.png", alt: "Emily wearing a tiara" } },
     {
       name: "work-experience",
-      children: [...gameFiles.filter((file) => file.name === "isrdx.uasset"), { name: "awards", children: [{ name: "NCWIT.md", slideshow: NCWIT }], pink: true }],
+      children: [{ name: "WORK.md", text: WORK }, { name: "AWARDS.md", text: AWARDS }],
     },
     {
       name: "projects",
@@ -186,7 +213,7 @@ const desktop: FolderItem = {
         {
           name: "games",
           children: [
-            ...gameFiles.filter((file) => file.name !== "isrdx.uasset"),
+            ...gameFiles,
             { name: "freeze-feds.jsx", story: FREEZE_FEDS },
           ],
         },
@@ -194,8 +221,9 @@ const desktop: FolderItem = {
           name: "software",
           children: [
             { name: "swift-secure.html", game: SWIFT_SECURE },
-            { name: "breast-cancer-detection.py", game: BREAST_CANCER },
+            { name: "breast_cancer_detection.py", game: BREAST_CANCER },
             { name: "t4ohio.jsx", game: T4OHIO },
+            { name: "weed_detector.py", slideshow: WEED_DETECTOR },
             { name: "perfect-planner.jsx", story: PERFECT_PLANNER },
           ],
         },
@@ -221,8 +249,20 @@ function byRecency(folder: FolderItem): FolderItem {
   return { ...folder, children: children.sort((a, b) => time(b) - time(a)) };
 }
 
+/** Files in the projects folder that go after its subfolders, instead of being sorted in by date. */
+const LAST_IN_PROJECTS = ["INTERALLIANCE.md", "CODE_CLUB.md"];
+
+function projectsLast(folder: FolderItem): FolderItem {
+  if (folder.name !== "projects") return folder;
+  const last = LAST_IN_PROJECTS.flatMap((name) => folder.children.filter((item) => item.name === name));
+  return { ...folder, children: [...folder.children.filter((item) => !last.includes(item)), ...last] };
+}
+
 // click-me itself keeps the order written above; only the folders inside it are sorted.
 export const root: FolderItem = {
   ...desktop,
-  children: desktop.children.map((item) => ("children" in item ? byRecency(item) : item)),
+  children: desktop.children.map((item) => ("children" in item ? projectsLast(byRecency(item)) : item)),
 };
+
+/** Files that are in no folder, but can still be opened by a [words](file:name) link. */
+export const hiddenFiles: FileItem[] = [{ name: "NCWIT.md", slideshow: NCWIT }];

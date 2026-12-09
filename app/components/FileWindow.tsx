@@ -13,8 +13,14 @@ export function FileWindow({
   file,
   start,
   onOpenFolder,
+  onOpenFile,
   ...windowProps
-}: WindowProps & { file: FileItem; start: number; onOpenFolder: (folder: FolderItem) => void }) {
+}: WindowProps & {
+  file: FileItem;
+  start: number;
+  onOpenFolder: (folder: FolderItem) => void;
+  onOpenFile: (files: FileItem[]) => void;
+}) {
   // The first press on the README's picture says hi; any after that say bye and go to a surprise.
   const pressed = useRef(false);
   function pressPicture(e: React.MouseEvent<HTMLButtonElement>) {
@@ -55,7 +61,7 @@ export function FileWindow({
                 type="button"
                 onClick={pressPicture}
                 // Tucked past the corner, so the photo's cut-off edges stay out of sight while it tilts.
-                className="absolute -right-3 -bottom-3 w-56 max-sm:static max-sm:order-2 max-sm:mx-auto origin-bottom cursor-pointer motion-safe:animate-jiggle sm:w-72"
+                className="absolute -right-3 -bottom-3 w-56 max-sm:static max-sm:order-2 max-sm:-mr-3 max-sm:-mb-3 max-sm:self-end origin-bottom cursor-pointer motion-safe:animate-jiggle sm:w-72"
               >
                 <img src={file.corner.src} alt={file.corner.alt} className="block w-full" />
                 {/* "click me" bent along the left of the head; the numbers are pixels of the original 1341x1005 photo. */}
@@ -70,7 +76,7 @@ export function FileWindow({
               </button>
             )}
             <pre className="relative p-5 font-mono text-sm whitespace-pre-wrap [text-shadow:0_0_4px_#1e1e1e]">
-              {linked(file.text, onOpenFolder)}
+              {linked(file.text, onOpenFolder, onOpenFile)}
             </pre>
           </div>
         )}

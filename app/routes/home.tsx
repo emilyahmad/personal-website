@@ -18,16 +18,21 @@ export default function Home() {
   const top = Math.max(0, ...windows.map((w) => w.z));
 
   /** Opens a window, or brings it to the front if it's already open. */
-  function show(id: string, { file, folder }: { file?: FileItem; folder?: FolderItem } = {}) {
+  function show(id: string, { file, folder, silent }: { file?: FileItem; folder?: FolderItem; silent?: boolean } = {}) {
     // Files rustle like paper when opened (not when an open window is just clicked to bring it forward).
     // The README says hi instead.
-    if (file) (id === "README.md" ? playHi : playPaper)();
+    if (file && !silent) (id === "README.md" ? playHi : playPaper)();
     setWindows((all) => {
       const z = Math.max(0, ...all.map((w) => w.z)) + 1;
       return all.some((w) => w.id === id)
         ? all.map((w) => (w.id === id ? { ...w, z } : w))
         : [...all, { id, file, folder, z }];
     });
+  }
+
+  /** Opens several files in order, so the last is in front, with the paper sound once. */
+  function showFiles(files: FileItem[]) {
+    files.forEach((file, i) => show(file.name, { file, silent: i > 0 }));
   }
 
   function showFolderWindow(folder: FolderItem) {
@@ -87,6 +92,7 @@ export default function Home() {
             file={file}
             start={i * 24}
             onOpenFolder={showFolderWindow}
+            onOpenFile={showFiles}
             {...props}
           />
         ) : (

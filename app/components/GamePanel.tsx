@@ -47,7 +47,7 @@ export function GamePanel({ game, onOpenFolder }: { game: Game; onOpenFolder: (f
             </div>
           ) : game.youtubeId ? (
             <YouTubeVideo id={game.youtubeId} title={game.alt} embedUrl={game.embedUrl} />
-          ) : (
+          ) : game.image && (
             <img src={game.image} alt={game.alt} width={724} height={427} className="block h-auto w-full" />
           )}
         </div>
