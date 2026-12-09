@@ -47,7 +47,7 @@ const SKILLS: Logo[] = [
 
 const README = `Hey, I'm Emily, a 17-year-old living in NYC
 
-I started coding 4 years ago & this hobby has [taken me all over the world](adventures)
+I started coding 4 years ago & this hobby has taken me all over the world
 hacking alongside some of the coolest people on earth, sleeping under tables and on bean bags, and [working](file:WORK.md) on really [cool projects](projects)
 
 for more information, reach out at eahmad [@] stanford.edu
@@ -267,7 +267,6 @@ const desktop: FolderItem = {
         },
       ],
     },
-    { name: "adventures", children: [], pink: true },
   ],
 };
 
