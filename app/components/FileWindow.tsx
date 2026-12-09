@@ -1,5 +1,6 @@
 import { useRef } from "react";
 import type { FileItem, FolderItem } from "../data/files";
+import { BouncingLogos } from "./BouncingLogos";
 import { GamePanel } from "./GamePanel";
 import { linked } from "./linked";
 import { playBye, playHi } from "../sounds";
@@ -55,13 +56,13 @@ export function FileWindow({
           <Story {...file.story} />
         ) : (
           // On wider screens the picture sits in the corner behind the text, so it takes no room; on phones it goes under the text.
-          <div className="relative min-h-full overflow-hidden max-sm:flex max-sm:flex-col">
+          <div className="relative isolate flex min-h-full flex-col overflow-hidden">
             {file.corner && (
               <button
                 type="button"
                 onClick={pressPicture}
                 // Tucked past the corner, so the photo's cut-off edges stay out of sight while it tilts.
-                className="absolute -right-3 -bottom-3 w-56 max-sm:static max-sm:order-2 max-sm:-mr-3 max-sm:-mb-3 max-sm:self-end origin-bottom cursor-pointer motion-safe:animate-jiggle sm:w-72"
+                className="absolute z-[1] -right-3 -bottom-3 w-56 max-sm:static max-sm:order-2 max-sm:-mr-3 max-sm:-mb-3 max-sm:self-end origin-bottom cursor-pointer motion-safe:animate-jiggle sm:w-72"
               >
                 <img src={file.corner.src} alt={file.corner.alt} className="block w-full" />
                 {/* "click me" bent along the left of the head; the numbers are pixels of the original 1341x1005 photo. */}
@@ -75,9 +76,15 @@ export function FileWindow({
                 </svg>
               </button>
             )}
-            <pre className="relative p-5 font-mono text-sm whitespace-pre-wrap [text-shadow:0_0_4px_#1e1e1e]">
+            <pre className="relative z-[2] p-5 font-mono text-sm whitespace-pre-wrap [text-shadow:0_0_4px_#1e1e1e]">
               {linked(file.text, onOpenFolder, onOpenFile)}
             </pre>
+            {file.logos && (
+              // Fills what's left of the window under the text. Stacking, back to front: logos, picture, text.
+              <div className="relative z-0 min-h-36 flex-1">
+                <BouncingLogos logos={file.logos} className="absolute bottom-0 left-0 h-3/4 w-3/4" />
+              </div>
+            )}
           </div>
         )}
       </div>

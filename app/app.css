@@ -50,6 +50,14 @@
     }
   }
 
+  /* A row that slides left forever, used as `animate-marquee`. It holds two copies, so -50% lines up with the start. */
+  --animate-marquee: marquee 45s linear infinite;
+  @keyframes marquee {
+    to {
+      translate: -50% 0;
+    }
+  }
+
   /* A Finder window zooming open, used as `animate-window-open`. */
   --animate-window-open: window-open 0.18s ease-out;
   @keyframes window-open {

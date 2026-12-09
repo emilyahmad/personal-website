@@ -3,6 +3,9 @@ import type { StoryContent } from "../components/Story";
 import { games, type Game } from "./games";
 import { projects, type Project } from "./projects";
 
+/** A logo shown (faded, bouncing around) at the bottom of a text file. */
+export type Logo = { name: string; src: string };
+
 /** Everything on the desktop: folders, and the files that open in their own window. */
 export type Item =
   /** pink gives a plain Mac-style pink folder instead of the plaid one. */
@@ -10,7 +13,7 @@ export type Item =
   | { name: string; project: Project }
   | { name: string; game: Game }
   /** corner is a cut-out picture sitting in the window's bottom right. */
-  | { name: string; text: string; corner?: { src: string; alt: string } }
+  | { name: string; text: string; corner?: { src: string; alt: string }; logos?: Logo[] }
   | { name: string; slideshow: SlideshowContent }
   | { name: string; story: StoryContent };
 
@@ -23,6 +26,25 @@ const GAME_NAMES = ["chem-lab.gd", "isrdx.uasset", "frogyu.gd"];
 
 // [words](folder) is a link that opens that folder (one of those in click-me) in a new window.
 // [words](https://...) is a link to a website, opened in a new tab.
+const logo = (name: string, file: string) => ({ name, src: `/images/logos/${file}.svg` });
+
+// Shown at the bottom of the README.
+const SKILLS: Logo[] = [
+  logo("Python", "python"),
+  logo("Java", "java"),
+  logo("C++", "cpp"),
+  logo("JavaScript", "javascript"),
+  logo("Unreal Engine 5.7", "unreal-engine"),
+  logo("Git", "git"),
+  logo("GitHub", "github"),
+  logo("GitLab", "gitlab"),
+  logo("Sourcetree", "sourcetree"),
+  logo("Godot", "godot"),
+  logo("Blender", "blender"),
+  logo("KiCad", "kicad"),
+  logo("Fusion 360", "fusion360"),
+];
+
 const README = `Hey, I'm Emily, a 17-year-old living in NYC
 
 I started coding 4 years ago & this hobby has [taken me all over the world](adventures)
@@ -31,6 +53,10 @@ hacking alongside some of the coolest people on earth, sleeping under tables and
 for more information, reach out at eahmad [@] stanford.edu
 
 [github](https://github.com/emilyahmad)  [linkedin](https://www.linkedin.com/in/emily-ahmad)  [youtube](https://www.youtube.com/@emoolies)  [X](https://x.com/ti84plusbaby)`;
+
+// Awards, at the bottom of WORK.md; each links to the file about it. NCWIT.md isn't in any folder, so it only opens from here.
+// Side by side with two spaces between, like the links at the bottom of the README.
+const AWARDS = `[NCWIT](file:NCWIT.md)  [Congressional App Challenge](file:swift-secure.html)  [Ohio State Science Day](file:breast_cancer_detection.py)  [Hackathons](file:freeze-feds.jsx,homeostasis.ino,perfect-planner.jsx)`;
 
 // Same link syntax as the README, plus [words](file:name.ext) to open a file.
 const WORK = `Currently researching XAI @ AIMI
@@ -45,7 +71,11 @@ Cybersecurity Intern @ CareSource, Nov 2025 - Feb 2026
 Ohio's primary Medicaid provider, processed Medicaid requests and identity management
 
 Data Science Intern @ GE Aerospace, Jun - Aug 2025
-worked with the data science and supply chain team to build apps in Palantir Foundry and visualize data lineage`;
+worked with the data science and supply chain team to build apps in Palantir Foundry and visualize data lineage
+
+Awards
+${AWARDS}`;
+
 const CODE_CLUB: SlideshowContent = {
   title: "CHS Code Club",
   date: "2025-2026",
@@ -75,12 +105,6 @@ const HOMEOSTASIS: StoryContent = {
 };
 
 // Photos and wording are from the old site's awards list; the originals are in media/ncwit.
-// Awards are listed here; each links to the file about it. NCWIT.md isn't in any folder, so it only opens from here.
-const AWARDS = `[NCWIT](file:NCWIT.md)
-[Congressional App Challenge](file:swift-secure.html)
-[Ohio State Science Day](file:breast_cancer_detection.py)
-[Hackathons](file:freeze-feds.jsx,homeostasis.ino,perfect-planner.jsx)`;
-
 const NCWIT: SlideshowContent = {
   title: "NCWIT Aspirations in Computing",
   date: "Jan 2026",
@@ -171,6 +195,19 @@ const T4OHIO: Game = {
 };
 
 // The clip and photos are from the linked post; the originals are in media/perfect-planner.
+// Each phones image is four phone screenshots side by side (from the repo's screenshots); the originals are in media/city-scraper.
+const CITY_SCRAPER: StoryContent = {
+  title: "City Scraper",
+  date: "10/26/26",
+  description: "an event-discovery app",
+  video: { id: "IEIi_-E4XUI", embedUrl: "https://www.youtube.com/embed/IEIi_-E4XUI?si=EfrX_SpkHYl_vNjv" },
+  images: [],
+  phones: [
+    { src: "/images/city-scraper/phones-1.png", alt: "City Scraper's loading screen, event map, event details and pinned events" },
+    { src: "/images/city-scraper/phones-2.png", alt: "City Scraper's settings, location, availability and interests screens" },
+  ],
+};
+
 const PERFECT_PLANNER: StoryContent = {
   title: "perfect planner",
   date: "8/29/26",
@@ -193,11 +230,8 @@ const gameFiles = games.map((game, i) => ({ name: GAME_NAMES[i] ?? game.title, g
 const desktop: FolderItem = {
   name: "click-me",
   children: [
-    { name: "README.md", text: README, corner: { src: "/images/me.png", alt: "Emily wearing a tiara" } },
-    {
-      name: "work-experience",
-      children: [{ name: "WORK.md", text: WORK }, { name: "AWARDS.md", text: AWARDS }],
-    },
+    { name: "README.md", text: README, corner: { src: "/images/me.png", alt: "Emily wearing a tiara" }, logos: SKILLS },
+    { name: "WORK.md", text: WORK },
     {
       name: "projects",
       children: [
@@ -205,6 +239,7 @@ const desktop: FolderItem = {
         { name: "CODE_CLUB.md", slideshow: CODE_CLUB },
         {
           name: "hardware",
+          pink: true,
           children: [
             ...projects["/projects/hardware"].map((project, i) => ({ name: HARDWARE_NAMES[i] ?? project.caption, project })),
             { name: "homeostasis.ino", story: HOMEOSTASIS },
@@ -212,6 +247,7 @@ const desktop: FolderItem = {
         },
         {
           name: "games",
+          pink: true,
           children: [
             ...gameFiles,
             { name: "freeze-feds.jsx", story: FREEZE_FEDS },
@@ -219,11 +255,13 @@ const desktop: FolderItem = {
         },
         {
           name: "software",
+          pink: true,
           children: [
             { name: "swift-secure.html", game: SWIFT_SECURE },
             { name: "breast_cancer_detection.py", game: BREAST_CANCER },
             { name: "t4ohio.jsx", game: T4OHIO },
             { name: "weed_detector.py", slideshow: WEED_DETECTOR },
+            { name: "city-scraper.jsx", story: CITY_SCRAPER },
             { name: "perfect-planner.jsx", story: PERFECT_PLANNER },
           ],
         },
@@ -249,19 +287,22 @@ function byRecency(folder: FolderItem): FolderItem {
   return { ...folder, children: children.sort((a, b) => time(b) - time(a)) };
 }
 
-/** Files in the projects folder that go after its subfolders, instead of being sorted in by date. */
+/** The order of the folders inside projects; the files after them are in LAST_IN_PROJECTS. */
+const PROJECT_FOLDERS = ["software", "games", "hardware"];
 const LAST_IN_PROJECTS = ["INTERALLIANCE.md", "CODE_CLUB.md"];
 
-function projectsLast(folder: FolderItem): FolderItem {
+function projectsInOrder(folder: FolderItem): FolderItem {
   if (folder.name !== "projects") return folder;
-  const last = LAST_IN_PROJECTS.flatMap((name) => folder.children.filter((item) => item.name === name));
-  return { ...folder, children: [...folder.children.filter((item) => !last.includes(item)), ...last] };
+  const named = (names: string[]) => names.flatMap((name) => folder.children.filter((item) => item.name === name));
+  const placed = [...named(PROJECT_FOLDERS), ...named(LAST_IN_PROJECTS)];
+  const others = folder.children.filter((item) => !placed.includes(item));
+  return { ...folder, children: [...named(PROJECT_FOLDERS), ...others, ...named(LAST_IN_PROJECTS)] };
 }
 
 // click-me itself keeps the order written above; only the folders inside it are sorted.
 export const root: FolderItem = {
   ...desktop,
-  children: desktop.children.map((item) => ("children" in item ? projectsLast(byRecency(item)) : item)),
+  children: desktop.children.map((item) => ("children" in item ? projectsInOrder(byRecency(item)) : item)),
 };
 
 /** Files that are in no folder, but can still be opened by a [words](file:name) link. */

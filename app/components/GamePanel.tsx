@@ -1,3 +1,4 @@
+import { useEffect, useRef } from "react";
 import type { FolderItem } from "../data/files";
 import type { Game } from "../data/games";
 import { linked } from "./linked";
@@ -10,13 +11,51 @@ import { linked } from "./linked";
  * playlist=<same id>; playsinline stops iPhones going fullscreen. controls=1 keeps the control bar,
  * disablekb turns off keyboard shortcuts, iv_load_policy=3 hides annotations, rel/modestbranding cut
  * related videos and the logo.
+ *
+ * Phones often ignore the autoplay setting for embedded players, so the player is also told to play once it
+ * loads (enablejsapi lets the page send it commands), and, if it still hasn't started, on the visitor's first touch.
  */
 export function YouTubeVideo({ id, title, embedUrl }: { id: string; title: string; embedUrl?: string }) {
   const url = new URL(embedUrl ?? `https://www.youtube-nocookie.com/embed/${id}`);
-  const settings = { autoplay: "1", mute: "1", loop: "1", playlist: id, playsinline: "1", controls: "1", disablekb: "1", iv_load_policy: "3", rel: "0", modestbranding: "1" };
+  const settings = { enablejsapi: "1", autoplay: "1", mute: "1", loop: "1", playlist: id, playsinline: "1", controls: "1", disablekb: "1", iv_load_policy: "3", rel: "0", modestbranding: "1" };
   for (const [key, value] of Object.entries(settings)) url.searchParams.set(key, value);
+  const frame = useRef<HTMLIFrameElement>(null);
+  const playing = useRef(false);
+
+  useEffect(() => {
+    const send = (func: string) =>
+      frame.current?.contentWindow?.postMessage(JSON.stringify({ event: "command", func, args: "" }), url.origin);
+    const play = () => {
+      send("mute");
+      send("playVideo");
+    };
+    // The player reports its state (1 is playing) once it has been told we're listening.
+    const onMessage = (e: MessageEvent) => {
+      if (e.source !== frame.current?.contentWindow || typeof e.data !== "string") return;
+      try {
+        const { event, info } = JSON.parse(e.data);
+        if (event === "onStateChange") playing.current = info === 1;
+        else if (event === "infoDelivery" && info?.playerState !== undefined) playing.current = info.playerState === 1;
+      } catch {}
+    };
+    // Keeps trying for a few seconds, then gives up so a visitor's own pause is respected.
+    const timers = [400, 1200, 2500].map((ms) => setTimeout(() => !playing.current && play(), ms));
+    const onTouch = () => {
+      if (!playing.current) play();
+    };
+    window.addEventListener("message", onMessage);
+    window.addEventListener("pointerdown", onTouch, { once: true, capture: true });
+    return () => {
+      timers.forEach(clearTimeout);
+      window.removeEventListener("message", onMessage);
+      window.removeEventListener("pointerdown", onTouch, { capture: true });
+    };
+  }, [url.href]);
+
   return (
     <iframe
+      ref={frame}
+      onLoad={() => frame.current?.contentWindow?.postMessage(JSON.stringify({ event: "listening", id: 1 }), url.origin)}
       src={url.href}
       title={title}
       allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen"
