@@ -82,7 +82,7 @@ export function FileWindow({
             {file.logos && (
               // Fills what's left of the window under the text. Stacking, back to front: logos, picture, text.
               <div className="relative z-0 min-h-36 flex-1">
-                <BouncingLogos logos={file.logos} className="absolute bottom-0 left-0 h-3/4 w-3/4" />
+                <BouncingLogos logos={file.logos} className="absolute bottom-0 left-0 h-3/4 w-3/4 max-sm:h-full max-sm:w-full" />
               </div>
             )}
           </div>
