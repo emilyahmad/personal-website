@@ -32,7 +32,10 @@ export function FileWindow({
   }
 
   return (
-    <Window {...windowProps} title={file.name} start={start}>
+    // Boards and slideshows have a picture that fills the window's height, so those keep a fixed size.
+    <Window {...windowProps} title={file.name} start={start} fit={!("project" in file || "slideshow" in file || "corner" in file)}
+      tall={"corner" in file}
+    >
       <div className="flex-1 overflow-auto font-sans">
         {"project" in file ? (
           <div className="h-full p-4">
@@ -45,14 +48,14 @@ export function FileWindow({
         ) : "story" in file ? (
           <Story {...file.story} />
         ) : (
-          // The picture sits in the corner behind the text, so it takes no room and shows without scrolling.
-          <div className="relative min-h-full overflow-hidden">
+          // On wider screens the picture sits in the corner behind the text, so it takes no room; on phones it goes under the text.
+          <div className="relative min-h-full overflow-hidden max-sm:flex max-sm:flex-col">
             {file.corner && (
               <button
                 type="button"
                 onClick={pressPicture}
                 // Tucked past the corner, so the photo's cut-off edges stay out of sight while it tilts.
-                className="absolute -right-3 -bottom-3 w-56 origin-bottom cursor-pointer motion-safe:animate-jiggle sm:w-72"
+                className="absolute -right-3 -bottom-3 w-56 max-sm:static max-sm:order-2 max-sm:mx-auto origin-bottom cursor-pointer motion-safe:animate-jiggle sm:w-72"
               >
                 <img src={file.corner.src} alt={file.corner.alt} className="block w-full" />
                 {/* "click me" bent along the left of the head; the numbers are pixels of the original 1341x1005 photo. */}

@@ -35,7 +35,7 @@ export type WindowProps = {
 };
 
 /**
- * A Mac window (on phones it fills the screen, or half of it if `short`): drag it by its title bar, pull a corner to resize it, click it to bring it to the front, red button or Esc to close,
+ * A Mac window (on phones it is as tall as its content, up to 80% of the screen, centered): drag it by its title bar, pull a corner to resize it, click it to bring it to the front, red button or Esc to close,
  * green button (or double-click the title bar) to fill the screen.
  */
 export function Window({
@@ -44,6 +44,8 @@ export function Window({
   children,
   start = 0,
   short = false,
+  fit = false,
+  tall = false,
   active,
   z,
   onFocus,
@@ -56,6 +58,10 @@ export function Window({
   start?: number;
   /** Less tall on phones and tablets; for folders, which have little in them. */
   short?: boolean;
+  /** On wider screens, opens as tall as its content (up to the screen) instead of a fixed height; for content that doesn't need to fill the window. */
+  fit?: boolean;
+  /** On wider screens, opens taller than usual (up to the screen). */
+  tall?: boolean;
 }) {
   // New windows step down and right, starting over before they'd leave the screen. (Windows only render in
   // the browser, after a click, so `window` is there.)
@@ -65,6 +71,9 @@ export function Window({
     return { x: start % room, y: start % room };
   });
   const [full, setFull] = useState(false);
+  const frame = useRef<HTMLDivElement>(null);
+  // The window's real size, which for `fit` windows depends on the content.
+  const current = () => (frame.current ? { w: frame.current.offsetWidth, h: frame.current.offsetHeight } : (box ?? size(short)));
   const grab = useRef<{ x: number; y: number } | null>(null);
   // The size after a corner has been pulled; until then the classes below decide it.
   const [box, setBox] = useState<{ w: number; h: number } | null>(null);
@@ -75,7 +84,7 @@ export function Window({
     const onResize = () => {
       // Phone windows have a fixed size.
       if (window.innerWidth < 640) setBox(null);
-      setOffset((o) => reachable(o.x, o.y, box ?? size(short)));
+      setOffset((o) => reachable(o.x, o.y, current()));
     };
     window.addEventListener("resize", onResize);
     return () => window.removeEventListener("resize", onResize);
@@ -93,6 +102,7 @@ export function Window({
 
   return (
     <div
+      ref={frame}
       role="dialog"
       aria-label={title}
       onPointerDown={onFocus}
@@ -108,10 +118,14 @@ export function Window({
       className={`animate-window-open absolute flex overflow-hidden rounded-3xl bg-[#1e1e1e]/60 text-neutral-100 ring-1 ring-white/20 backdrop-blur-2xl backdrop-saturate-150 [box-shadow:inset_0_1px_0_rgb(255_255_255/0.25),0_25px_50px_-12px_rgb(0_0_0/0.5)] [color-scheme:dark] ${
         full
           ? "inset-2"
-          : `sm:w-[min(720px,calc(100vw-2rem))] sm:[translate:var(--x)_var(--y)] ${
+          : `max-sm:inset-x-2 max-sm:top-1/2 max-sm:max-h-[80svh] max-sm:-translate-y-1/2 sm:w-[min(720px,calc(100vw-2rem))] sm:[translate:var(--x)_var(--y)] ${
               short
-                ? "max-sm:inset-x-2 max-sm:h-[50svh] sm:h-[min(360px,calc(100svh-2rem))] lg:h-[min(500px,calc(100svh-2rem))]"
-                : "max-sm:inset-2 sm:h-[min(500px,calc(100svh-2rem))]"
+                ? "sm:h-[min(360px,calc(100svh-2rem))] lg:h-[min(500px,calc(100svh-2rem))]"
+                : tall
+                  ? "sm:h-[min(620px,calc(100svh-2rem))]"
+                  : fit
+                  ? "sm:max-h-[calc(100svh-2rem)]"
+                  : "sm:h-[min(500px,calc(100svh-2rem))]"
             }`
       } ${MAC_FONT}`}
     >
@@ -124,7 +138,7 @@ export function Window({
             e.currentTarget.setPointerCapture(e.pointerId);
           }}
           onPointerMove={(e) => {
-            if (grab.current) setOffset(reachable(e.clientX - grab.current.x, e.clientY - grab.current.y, box ?? size(short)));
+            if (grab.current) setOffset(reachable(e.clientX - grab.current.x, e.clientY - grab.current.y, current()));
           }}
           onPointerUp={() => (grab.current = null)}
           onDoubleClick={(e) => {

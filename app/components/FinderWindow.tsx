@@ -107,6 +107,7 @@ export function FinderWindow({
             label={item.name}
             date={"game" in item ? item.game.date : "project" in item ? item.project.date : "story" in item ? item.story.date : "slideshow" in item ? item.slideshow.date : undefined}
             file={!("children" in item)}
+            pink={"children" in item && item.pink}
             selected={selected === item.name}
             onSelect={() => setSelected(item.name)}
             onOpen={() => open(item)}

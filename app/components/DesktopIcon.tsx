@@ -10,6 +10,20 @@ function Folder({ className }: { className: string }) {
   return <img src="/images/folder.png" alt="" draggable={false} className={`aspect-[128/104] object-contain ${className}`} />;
 }
 
+function PinkFolder({ className }: { className: string }) {
+  return (
+    <svg aria-hidden="true" viewBox="0 0 128 104" className={className}>
+      {/* Back panel with the tab, then the front panel over it. */}
+      <path
+        d="M4 14c0-5 4-9 9-9h30c4 0 6 1 9 4l4 4c2 2 4 3 7 3h52c5 0 9 4 9 9v66c0 5-4 9-9 9H13c-5 0-9-4-9-9z"
+        fill="#e55c97"
+      />
+      <rect x="4" y="27" width="120" height="73" rx="9" fill="#ff8cbd" />
+      <path d="M13 28h102" stroke="#ffd3e6" strokeWidth="2" strokeLinecap="round" />
+    </svg>
+  );
+}
+
 function Document({ className }: { className: string }) {
   return (
     <svg aria-hidden="true" viewBox="0 0 128 104" className={className}>
@@ -28,6 +42,7 @@ export function DesktopIcon({
   label,
   date,
   file,
+  pink,
   selected,
   onSelect,
   onOpen,
@@ -38,6 +53,8 @@ export function DesktopIcon({
   /** A small grey line under the name, as Finder shows item info. */
   date?: string;
   file?: boolean;
+  /** A folder in plain pink instead of plaid. */
+  pink?: boolean;
   selected: boolean;
   onSelect: () => void;
   onOpen: () => void;
@@ -46,7 +63,7 @@ export function DesktopIcon({
   /** On the wallpaper the icon is bigger and its label white; inside a window the label is dark. */
   onDesktop?: boolean;
 }) {
-  const Icon = file ? Document : Folder;
+  const Icon = file ? Document : pink ? PinkFolder : Folder;
   // Icons can be dragged around. The position lasts until the icon is closed or the page reloaded.
   const [offset, setOffset] = useState({ x: 0, y: 0 });
   const drag = useRef<{ x: number; y: number; box: DOMRect; from: typeof offset } | null>(null);

@@ -5,7 +5,8 @@ import { projects, type Project } from "./projects";
 
 /** Everything on the desktop: folders, and the files that open in their own window. */
 export type Item =
-  | { name: string; children: Item[] }
+  /** pink gives a plain Mac-style pink folder instead of the plaid one. */
+  | { name: string; children: Item[]; pink?: boolean }
   | { name: string; project: Project }
   | { name: string; game: Game }
   /** corner is a cut-out picture sitting in the window's bottom right. */
@@ -44,15 +45,33 @@ const CODE_CLUB: SlideshowContent = {
 };
 
 // Photos are from the linked post; the originals are in media/homeostasis.
-const HOMEOSTASIS: SlideshowContent = {
+const HOMEOSTASIS: StoryContent = {
   title: "homeostasis",
   date: "5/14/26",
-  description: "a game where you maintain homeostasis of your spaceship via arduino and sensors",
-  images: [1, 2, 3].map((n) => `/images/homeostasis/${n}.jpg`),
-  alt: "Homeostasis",
+  description: "a game where you maintain homeostasis of your spaceship via arduino and sensors, made for Hack Club Stasis (largest high school hardware hackathon)",
+  video: { id: "2pcw29ttVZw", embedUrl: "https://www.youtube.com/embed/2pcw29ttVZw?si=1wbRnW8NTezQkH-m" },
+  images: [
+    { src: "/images/homeostasis/1.jpg", alt: "Three teammates presenting Homeostasis with microphones" },
+    { src: "/images/homeostasis/2.jpg", alt: "A teammate presenting in front of the Homeostasis game on a large screen" },
+    { src: "/images/homeostasis/3.jpg", alt: "The Homeostasis cardboard console with a laptop and barcode scanner" },
+  ],
   links: [
-    { label: "demo", href: "https://x.com/ti84plusbaby/status/2059676083071685014?a=CHhaE-Y1nUBf8sRaFiI&s=20" },
     { label: "post", href: "https://x.com/ti84plusbaby/status/2059676083071685014?a=CHhaE-Y1nUBf8sRaFiI&s=20" },
+  ],
+};
+
+// Photos and wording are from the old site's awards list; the originals are in media/ncwit.
+const NCWIT: SlideshowContent = {
+  title: "NCWIT Aspirations in Computing",
+  date: "Jan 2026",
+  description: "Ohio State Winner",
+  images: [1, 2, 3, 4].map((n) => `/images/ncwit/${n}.jpg`),
+  alt: "NCWIT Aspirations in Computing",
+  links: [
+    {
+      label: "article",
+      href: "https://www.3blmedia.com/news/ncwit-and-keybank-honor-51-students-and-2-educators-across-ohio-2025-aspirations-computing",
+    },
   ],
 };
 
@@ -141,12 +160,17 @@ const PERFECT_PLANNER: StoryContent = {
   ],
 };
 
+// The games from games.ts; ISRDX is shown in work-experience, the others in projects/games.
+const gameFiles = games.map((game, i) => ({ name: GAME_NAMES[i] ?? game.title, game }));
+
 const desktop: FolderItem = {
   name: "click-me",
   children: [
     { name: "README.md", text: README, corner: { src: "/images/me.png", alt: "Emily wearing a tiara" } },
-    // Hidden for now. To bring it back, uncomment this and the ISRDX description in games.ts.
-    // { name: "work-experience", children: [] },
+    {
+      name: "work-experience",
+      children: [...gameFiles.filter((file) => file.name === "isrdx.uasset"), { name: "awards", children: [{ name: "NCWIT.md", slideshow: NCWIT }], pink: true }],
+    },
     {
       name: "projects",
       children: [
@@ -156,13 +180,13 @@ const desktop: FolderItem = {
           name: "hardware",
           children: [
             ...projects["/projects/hardware"].map((project, i) => ({ name: HARDWARE_NAMES[i] ?? project.caption, project })),
-            { name: "homeostasis.ino", slideshow: HOMEOSTASIS },
+            { name: "homeostasis.ino", story: HOMEOSTASIS },
           ],
         },
         {
           name: "games",
           children: [
-            ...games.map((game, i) => ({ name: GAME_NAMES[i] ?? game.title, game })),
+            ...gameFiles.filter((file) => file.name !== "isrdx.uasset"),
             { name: "freeze-feds.jsx", story: FREEZE_FEDS },
           ],
         },
@@ -177,7 +201,7 @@ const desktop: FolderItem = {
         },
       ],
     },
-    { name: "adventures", children: [] },
+    { name: "adventures", children: [], pink: true },
   ],
 };
 

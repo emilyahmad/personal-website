@@ -36,9 +36,10 @@ export const games: Game[] = [
   {
     title: "Intelligence Surveillance and Reconnaissance Digital Experience",
     date: "7/31/26",
-    // description: "learn more in [/work-experience](work-experience)",
+    description: "Digitized an ISR boardgame used for training Air Force ROTC, reducing gameplay length by 85%",
     youtubeId: "9NhFAvo43VA",
     alt: "ISRDX gameplay video",
+    links: [{ label: "more", href: "https://www.gamingresearchintegrationforlearninglab.com/projects/wargaming/isr-boardgame" }],
   },
   {
     title: "The Princess and the Frogyu",

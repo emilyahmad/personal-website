@@ -29,7 +29,7 @@ export function Slideshow({ title, description, images, alt, links, phoneCrops }
         type="button"
         aria-label="Next photo"
         onClick={() => setCurrent((current + 1) % images.length)}
-        className="relative min-h-40 w-full flex-1 cursor-pointer select-none"
+        className="relative min-h-40 w-full flex-1 cursor-pointer select-none max-sm:aspect-[4/3] max-sm:flex-none"
       >
         {images.map((src, i) => (
           <picture key={src}>
