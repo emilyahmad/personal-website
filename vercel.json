@@ -3,7 +3,8 @@
   "framework": null,
   "buildCommand": "npm run build",
   "outputDirectory": "build/client",
+  "trailingSlash": false,
   "redirects": [
-    { "source": "/:old(projects|work-experience|adventures|reach-me)/:rest*", "destination": "/", "permanent": false }
+    { "source": "/:old(work-experience|adventures|reach-me)/:rest*", "destination": "/", "permanent": true }
   ]
 }

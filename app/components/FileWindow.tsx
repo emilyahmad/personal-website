@@ -56,7 +56,8 @@ export function FileWindow({
           <Story {...file.story} />
         ) : (
           // On wider screens the picture sits in the corner behind the text, so it takes no room; on phones it goes under the text.
-          <div className="relative isolate flex min-h-full flex-col overflow-hidden">
+          // The README gives an age and a school email, so search engines are asked not to quote it.
+          <div data-nosnippet={file.name === "README.md" || undefined} className="relative isolate flex min-h-full flex-col overflow-hidden">
             {file.corner && (
               <button
                 type="button"

@@ -1,7 +1,8 @@
 import type { Config } from "@react-router/dev/config";
+import { pages } from "./app/data/pages";
 
 export default {
-  // The site is one page with no server code, so it's built ahead of time into static files.
+  // The site has no server code, so every page is built ahead of time into static files.
   ssr: false,
-  prerender: ["/"],
+  prerender: ["/", "/sitemap.xml", ...pages.map((p) => p.path)],
 } satisfies Config;
