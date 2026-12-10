@@ -12,7 +12,7 @@ export type Page = { path: string; item: Item; heading: string; title: string; d
 
 // Files whose URL or heading shouldn't come straight from their name, and text files, which need a description written for them.
 const CUSTOM: Record<string, { slug?: string; heading?: string; description?: string }> = {
-  "README.md": { slug: "about", heading: "About Emily Ahmad", description: HOME_DESCRIPTION },
+  "README.md": { slug: "about", heading: "About", description: HOME_DESCRIPTION },
   "WORK.md": {
     heading: "Work experience",
     description:
